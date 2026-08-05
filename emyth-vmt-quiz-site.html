@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The E-Myth Lab &middot; Visionary / Manager / Technician</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e0f;
+    --surface: #161618;
+    --border: #2a2a2e;
+    --text: #f0ede8;
+    --muted: #7a7775;
+    --accent-v: #e0a458; /* Visionary - copper */
+    --accent-m: #4fb8b0; /* Manager - teal */
+    --accent-t: #9b7fd4; /* Technician - violet */
+    --card: #1c1c1f;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 15% 15%, rgba(224,164,88,0.05) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 85% 30%, rgba(79,184,176,0.05) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 50% 90%, rgba(155,127,212,0.05) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ---------- APP SHELL ---------- */
+  .app {
+    display: flex;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+  }
+
+  .sidebar {
+    width: 264px;
+    flex-shrink: 0;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 32px 20px 24px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+
+  .sidebar-brand {
+    padding: 0 4px 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+  .sidebar-brand .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .sidebar-brand .brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .sidebar-brand .brand-name em {
+    font-style: italic;
+    background: linear-gradient(90deg, var(--accent-v), var(--accent-m) 50%, var(--accent-t));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .nav-section { margin-bottom: 28px; }
+  .nav-section-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0 12px;
+    margin-bottom: 8px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13.5px;
+    color: var(--text);
+    background: none;
+    border: none;
+    width: 100%;
+    text-align: left;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.15s ease;
+  }
+  .nav-item:hover { background: rgba(255,255,255,0.05); }
+  .nav-item.active { background: rgba(255,255,255,0.07); }
+  .nav-item .nav-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--muted);
+    flex-shrink: 0;
+  }
+  .nav-item.active .nav-dot { background: var(--accent-v); }
+  .nav-item.disabled {
+    opacity: 0.38;
+    cursor: default;
+  }
+  .nav-item.disabled:hover { background: none; }
+  .soon-tag {
+    margin-left: auto;
+    font-family: 'DM Mono', monospace;
+    font-size: 8.5px;
+    padding: 2px 6px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  .sidebar-foot {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 10.5px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .menu-toggle {
+    display: none;
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    z-index: 60;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 16px;
+  }
+
+  .sidebar-backdrop {
+    display: none;
+  }
+
+  .main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 60px 24px 80px;
+  }
+
+  .view { display: none; }
+  .view.active { display: block; }
+
+  .header {
+    text-align: center;
+    margin-bottom: 56px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 6vw, 52px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+
+  .title em {
+    font-style: italic;
+    background: linear-gradient(90deg, var(--accent-v), var(--accent-m) 50%, var(--accent-t));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .subtitle {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .trio-intro {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    margin: 40px auto 0;
+    max-width: 520px;
+  }
+  .trio-node { flex: 1; text-align: center; padding: 14px 8px; }
+  .trio-node .dot { width: 8px; height: 8px; border-radius: 50%; margin: 0 auto 10px; }
+  .trio-node.v .dot { background: var(--accent-v); }
+  .trio-node.m .dot { background: var(--accent-m); }
+  .trio-node.t .dot { background: var(--accent-t); }
+  .trio-node .label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px 36px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .progress-wrap { margin-bottom: 32px; }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    letter-spacing: 0.05em;
+  }
+  .progress-track {
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--accent-v), var(--accent-m), var(--accent-t));
+    transition: width 0.4s ease;
+  }
+
+  .question {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.4;
+    margin-bottom: 32px;
+    min-height: 90px;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 10px; }
+
+  .option {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    font-size: 14.5px;
+    color: var(--text);
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.1s ease;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .option:hover { border-color: var(--muted); transform: translateX(2px); }
+  .option.selected { background: rgba(255,255,255,0.04); }
+
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 32px;
+  }
+
+  .back-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    padding: 8px 0;
+    visibility: hidden;
+  }
+  .back-btn.visible { visibility: visible; }
+  .back-btn:hover { color: var(--text); }
+
+  .hint {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .hidden { display: none; }
+
+  .results-header { text-align: center; margin-bottom: 40px; }
+  .results-header .eyebrow { margin-bottom: 16px; }
+
+  .profile-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 38px);
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  .profile-desc {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .diagram-wrap { display: flex; justify-content: center; margin: 40px 0 32px; }
+
+  .score-block {
+    margin-bottom: 28px;
+    padding: 22px 24px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .score-block:last-of-type { margin-bottom: 0; }
+
+  .score-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 4px;
+  }
+  .score-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .score-label .dot { width: 7px; height: 7px; border-radius: 50%; }
+  .score-pct { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; }
+  .score-tier { font-size: 12px; color: var(--muted); margin-bottom: 14px; font-style: italic; }
+
+  .bar-track {
+    height: 8px;
+    background: var(--bg);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .bar-fill { height: 100%; width: 0%; border-radius: 4px; transition: width 1.1s cubic-bezier(0.16, 1, 0.3, 1); }
+
+  .score-text { font-size: 14px; line-height: 1.65; color: var(--text); opacity: 0.9; }
+
+  .synthesis {
+    margin-top: 32px;
+    padding: 24px 26px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(224,164,88,0.06), rgba(79,184,176,0.06), rgba(155,127,212,0.06));
+    border: 1px solid var(--border);
+  }
+  .synthesis-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .synthesis-text { font-size: 14.5px; line-height: 1.75; }
+
+  .restart-btn {
+    display: block;
+    margin: 40px auto 0;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .restart-btn:hover { border-color: var(--muted); color: var(--text); }
+
+  /* ---------- MAGNITUDE + MATCH SECTIONS ---------- */
+  .magnitude-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 4px 12px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    margin-bottom: 18px;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 36px 0 16px;
+  }
+
+  .match-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 12px;
+  }
+  .match-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 4px;
+  }
+  .match-rank {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    margin-right: 8px;
+  }
+  .match-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .match-pct {
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .match-blurb {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .ranking-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 4px;
+    border-bottom: 1px solid var(--border);
+  }
+  .ranking-row:last-child { border-bottom: none; }
+  .ranking-rank {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    width: 18px;
+    flex-shrink: 0;
+  }
+  .ranking-name {
+    font-size: 13.5px;
+    flex: 1;
+    min-width: 0;
+  }
+  .ranking-track {
+    width: 90px;
+    height: 5px;
+    background: var(--bg);
+    border-radius: 3px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .ranking-fill {
+    height: 100%;
+    background: var(--muted);
+    border-radius: 3px;
+  }
+  .ranking-pct {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    width: 34px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .save-share-row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 36px;
+    flex-wrap: wrap;
+  }
+  .save-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 12px 22px;
+    border-radius: 30px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+  }
+  .save-btn:hover { border-color: var(--muted); background: rgba(255,255,255,0.04); }
+  .save-btn.primary { border-color: var(--accent-v); color: var(--accent-v); }
+  .save-status {
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 10px;
+    min-height: 14px;
+  }
+
+  .lib-disclaimer {
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--muted);
+    max-width: 520px;
+    margin: 16px auto 0;
+    font-style: italic;
+  }
+
+  .people-toggle {
+    margin-top: 16px;
+    background: none;
+    border: 1px dashed var(--border);
+    color: var(--muted);
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .people-toggle:hover { color: var(--text); border-color: var(--muted); }
+  .people-list { display: none; margin-top: 18px; }
+  .people-list.open { display: block; }
+  .person-row {
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+  }
+  .person-name {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 13.5px;
+    margin-bottom: 4px;
+  }
+  .person-blurb {
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+
+  /* ---------- ARCHETYPE LIBRARY ---------- */
+  .lib-header { text-align: center; margin-bottom: 48px; }
+  .lib-count {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  .archetype-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px 32px 30px;
+    margin-bottom: 22px;
+  }
+  .archetype-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 6px;
+  }
+  .archetype-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+  }
+  .archetype-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    padding-top: 6px;
+    flex-shrink: 0;
+  }
+  .archetype-tagline {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .archetype-pattern {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .pattern-chip {
+    font-family: 'DM Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+  }
+  .archetype-body { font-size: 14.5px; line-height: 1.75; color: var(--text); opacity: 0.92; margin-bottom: 14px; }
+  .archetype-watch {
+    font-size: 13.5px;
+    line-height: 1.7;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: var(--card);
+    border-left: 2px solid var(--muted);
+  }
+  .archetype-watch b { color: var(--text); }
+
+  @media (max-width: 860px) {
+    .sidebar {
+      position: fixed;
+      z-index: 55;
+      transform: translateX(-100%);
+      transition: transform 0.25s ease;
+      box-shadow: 20px 0 40px rgba(0,0,0,0.4);
+    }
+    .sidebar.open { transform: translateX(0); }
+    .menu-toggle { display: flex; }
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 50;
+    }
+    .sidebar-backdrop.open { display: block; }
+    .container { padding-top: 88px; }
+  }
+
+  @media (max-width: 560px) {
+    .card { padding: 32px 22px; }
+    .question { font-size: 20px; }
+    .trio-intro { gap: 12px; }
+    .archetype-card { padding: 26px 22px; }
+  }
+</style>
+</head>
+<body>
+
+<button class="menu-toggle" id="menu-toggle" onclick="toggleSidebar()">&#9776;</button>
+<div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleSidebar()"></div>
+
+<div class="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="eyebrow">The E-Myth Lab</div>
+      <div class="brand-name">Visionary / Manager / <em>Technician</em></div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-title">This Quiz</div>
+      <button class="nav-item active" id="nav-quiz" onclick="showView('quiz')">
+        <span class="nav-dot"></span> Take the Quiz
+      </button>
+      <button class="nav-item" id="nav-archetypes" onclick="showView('archetypes')">
+        <span class="nav-dot"></span> The 7 Archetypes
+      </button>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-title">More From the Collection</div>
+      <button class="nav-item disabled">
+        <span class="nav-dot"></span> Business Development Process
+        <span class="soon-tag">Soon</span>
+      </button>
+      <button class="nav-item disabled">
+        <span class="nav-dot"></span> Conscientiousness
+        <span class="soon-tag">Soon</span>
+      </button>
+      <button class="nav-item disabled">
+        <span class="nav-dot"></span> Optimism
+        <span class="soon-tag">Soon</span>
+      </button>
+      <button class="nav-item disabled">
+        <span class="nav-dot"></span> Risk Tolerance
+        <span class="soon-tag">Soon</span>
+      </button>
+      <button class="nav-item disabled">
+        <span class="nav-dot"></span> Conflict Style
+        <span class="soon-tag">Soon</span>
+      </button>
+    </div>
+
+    <div class="sidebar-foot">
+      Based on <em>The E-Myth Revisited</em><br>by Michael Gerber
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+
+      <!-- ===================== QUIZ VIEW ===================== -->
+      <div class="view active" id="view-quiz">
+        <div class="header" id="main-header">
+          <div class="eyebrow">The E-Myth Revisited &middot; The Entrepreneurial Personality</div>
+          <div class="title">Visionary. Manager.<br><em>Technician.</em></div>
+          <div class="subtitle">Gerber's model says every business owner is really three people wearing one suit. This isn't three separate questions &mdash; it's 30 small ones, mixed together on purpose, so your answers show the pattern rather than confirm it.</div>
+          <div class="trio-intro">
+            <div class="trio-node v"><div class="dot"></div><div class="label">Visionary</div></div>
+            <div class="trio-node m"><div class="dot"></div><div class="label">Manager</div></div>
+            <div class="trio-node t"><div class="dot"></div><div class="label">Technician</div></div>
+          </div>
+        </div>
+
+        <div class="card" id="quiz-section">
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span id="progress-count">Question 1 of 30</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+          </div>
+
+          <div class="question" id="question-text"></div>
+          <div class="options" id="options-container"></div>
+
+          <div class="nav-row">
+            <button class="back-btn" id="back-btn" onclick="goBack()">&larr; Back</button>
+            <span class="hint">Click an answer to continue</span>
+          </div>
+        </div>
+
+        <div class="card hidden" id="results-section">
+          <div id="results-capture-area">
+          <div class="results-header">
+            <div class="eyebrow">Your Entrepreneurial Personality</div>
+            <div class="profile-name" id="result-title"></div>
+            <div class="magnitude-tag" id="magnitude-tag"></div>
+            <div class="profile-desc" id="profile-desc"></div>
+          </div>
+
+          <div class="diagram-wrap">
+            <svg id="triangle-svg" width="260" height="230" viewBox="0 0 260 230"></svg>
+          </div>
+
+          <div class="section-label">Your Top 3 Matches</div>
+          <div id="top3-container"></div>
+
+          <div class="section-label">Full Ranking</div>
+          <div id="full-ranking-container"></div>
+
+          <div class="score-block">
+            <div class="score-top">
+              <div class="score-label" style="color: var(--accent-v)"><span class="dot" style="background: var(--accent-v)"></span>Visionary</div>
+              <div class="score-pct" id="pct-v">0%</div>
+            </div>
+            <div class="score-tier" id="tier-v"></div>
+            <div class="bar-track"><div class="bar-fill" id="bar-v" style="background: var(--accent-v)"></div></div>
+            <div class="score-text" id="text-v"></div>
+          </div>
+
+          <div class="score-block">
+            <div class="score-top">
+              <div class="score-label" style="color: var(--accent-m)"><span class="dot" style="background: var(--accent-m)"></span>Manager</div>
+              <div class="score-pct" id="pct-m">0%</div>
+            </div>
+            <div class="score-tier" id="tier-m"></div>
+            <div class="bar-track"><div class="bar-fill" id="bar-m" style="background: var(--accent-m)"></div></div>
+            <div class="score-text" id="text-m"></div>
+          </div>
+
+          <div class="score-block">
+            <div class="score-top">
+              <div class="score-label" style="color: var(--accent-t)"><span class="dot" style="background: var(--accent-t)"></span>Technician</div>
+              <div class="score-pct" id="pct-t">0%</div>
+            </div>
+            <div class="score-tier" id="tier-t"></div>
+            <div class="bar-track"><div class="bar-fill" id="bar-t" style="background: var(--accent-t)"></div></div>
+            <div class="score-text" id="text-t"></div>
+          </div>
+
+          <div class="synthesis">
+            <div class="synthesis-title">Gerber's warning for this pattern</div>
+            <div class="synthesis-text" id="synthesis-text"></div>
+          </div>
+          </div>
+
+          <div class="save-share-row">
+            <button class="save-btn primary" onclick="downloadResultsImage()">&#8681; Download Image</button>
+            <button class="save-btn" id="share-btn" onclick="shareResultsImage()" style="display:none;">&#8599; Share with a Friend</button>
+          </div>
+          <div class="save-status" id="save-status"></div>
+
+          <button class="restart-btn" onclick="restart()">Retake the quiz</button>
+        </div>
+      </div>
+
+      <!-- ===================== ARCHETYPE LIBRARY VIEW ===================== -->
+      <div class="view" id="view-archetypes">
+        <div class="lib-header">
+          <div class="eyebrow">The E-Myth Revisited &middot; Field Guide</div>
+          <div class="title" style="font-size: clamp(30px, 5vw, 42px);">The Seven <em>Archetypes</em></div>
+          <div class="subtitle">Every result the quiz can produce, based on where your Visionary, Manager, and Technician scores land relative to each other.</div>
+          <div class="lib-count">7 possible outcomes</div>
+          <div class="lib-disclaimer">The "real people" notes below are informal, for-fun associations based on public reputation — not diagnoses of anyone's actual personality. Several people show up under more than one archetype at different life stages, since nobody stays locked into one pattern forever.</div>
+        </div>
+
+        <div id="archetype-list"></div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+const LIKERT = [
+  { label: "Rarely or never true", value: 1 },
+  { label: "Occasionally true", value: 2 },
+  { label: "Often true", value: 3 },
+  { label: "Almost always true", value: 4 }
+];
+
+const questions = [
+  { cat: 'v', text: "I'd rather sketch out where something could go than get lost in how it runs day to day." },
+  { cat: 'm', text: "I feel real relief once something has a clear process instead of being figured out fresh each time." },
+  { cat: 't', text: "I get more satisfaction from finishing a piece of work with my own hands than from planning it." },
+  { cat: 'm', text: "I notice when something is out of order before I notice much else about it." },
+  { cat: 'v', text: "I get more excited imagining what a project could become than doing the work in front of me right now." },
+  { cat: 't', text: "I'd rather redo a task myself than take the time to explain how to do it to someone else." },
+  { cat: 'v', text: "I often picture a much bigger version of something before it's even proven itself at a small scale." },
+  { cat: 't', text: "I judge how good something is by how well it's actually made, not by the idea behind it." },
+  { cat: 'm', text: "I'd rather follow a proven method than experiment with a new one, even if the new one might be better." },
+  { cat: 'v', text: "Doing the same task the same way, over and over, drains me faster than it seems to drain most people." },
+  { cat: 'm', text: "Unpredictability bothers me more than it seems to bother most people around me." },
+  { cat: 't', text: "I'm happiest when I'm fully absorbed in one task, not juggling several at once." },
+  { cat: 't', text: "I find it hard to trust that something is done right unless I've done it myself." },
+  { cat: 'v', text: "I've walked away from something that was working fine because I got pulled toward a new possibility." },
+  { cat: 'm', text: "I naturally organize information into categories, folders, or schedules without being asked to." },
+  { cat: 'v', text: "When I look at almost anything, my mind jumps to how it could be different, not just whether it works." },
+  { cat: 't', text: "I care more about today's work getting done well than about where things will be in five years." },
+  { cat: 'm', text: "I feel uneasy when I can't tell whether something is on track or behind." },
+  { cat: 'm', text: "I'm the person in a group who ends up keeping track of who's doing what." },
+  { cat: 'v', text: "I find it easier to describe where I want to end up than to describe the steps to get there." },
+  { cat: 't', text: "Meetings about strategy feel like a distraction from the actual work I could be doing instead." },
+  { cat: 'v', text: "I'm more comfortable operating without a clear plan than most people seem to be." },
+  { cat: 'm', text: "I trust a plan that's been written down more than one that's just been talked about." },
+  { cat: 't', text: "I learn best by doing something with my hands, not by reading about it or being told how." },
+  { cat: 't', text: "I'd rather be the best at doing one thing than be in charge of a lot of things." },
+  { cat: 'v', text: "I tend to start things because they're new and interesting, more than because they're strictly needed." },
+  { cat: 'm', text: "When something goes wrong, my first instinct is to figure out what broke in the process, not who's to blame." },
+  { cat: 'v', text: "I think in decades or years more naturally than I think in weeks." },
+  { cat: 't', text: "I notice small flaws in finished work that most people would walk right past." },
+  { cat: 'm', text: "I'd choose a stable, well-run routine over an exciting but chaotic one." }
+];
+
+const catNames = { v: 'Visionary', m: 'Manager', t: 'Technician' };
+
+let current = 0;
+let answers = new Array(questions.length).fill(null);
+
+/* ---------- SIDEBAR / VIEW SWITCHING ---------- */
+function showView(name) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+  document.getElementById('nav-quiz').classList.toggle('active', name === 'quiz');
+  document.getElementById('nav-archetypes').classList.toggle('active', name === 'archetypes');
+  if (window.innerWidth <= 860) closeSidebar();
+  window.scrollTo(0, 0);
+}
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebar-backdrop').classList.toggle('open');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebar-backdrop').classList.remove('open');
+}
+
+/* ---------- QUIZ LOGIC ---------- */
+function render() {
+  const q = questions[current];
+  document.getElementById('progress-count').textContent = `Question ${current + 1} of ${questions.length}`;
+  document.getElementById('progress-fill').style.width = ((current) / questions.length * 100) + '%';
+  document.getElementById('question-text').textContent = q.text;
+
+  const container = document.getElementById('options-container');
+  container.innerHTML = '';
+  LIKERT.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'option';
+    if (answers[current] === opt.value) btn.classList.add('selected');
+    btn.textContent = opt.label;
+    btn.onclick = () => selectAnswer(opt.value);
+    container.appendChild(btn);
+  });
+
+  document.getElementById('back-btn').classList.toggle('visible', current > 0);
+}
+
+function selectAnswer(value) {
+  answers[current] = value;
+  if (current < questions.length - 1) {
+    current++;
+    render();
+  } else {
+    showResults();
+  }
+}
+
+function goBack() {
+  if (current > 0) {
+    current--;
+    render();
+  }
+}
+
+function tierFor(pct) {
+  if (pct >= 75) return 'high';
+  if (pct >= 45) return 'mid';
+  return 'low';
+}
+
+const tierCopy = {
+  v: {
+    high: { tier: "Strong — the pull toward 'what if' is real", text: "You default to imagining what something could become rather than accepting what it already is. Gerber calls this the entrepreneurial personality: the part of you living in the future, dreaming, most alive when the present is being turned into a new possibility. On its own, this is fuel — it isn't yet a business." },
+    mid: { tier: "Present, but not driving", text: "You have real flashes of this instinct, but it's not the seat you sit in most of the time. Gerber would say you can access the future-oriented view when something jolts you into it, but it isn't your resting state." },
+    low: { tier: "Quiet", text: "You're drawn to what's in front of you more than what could be. Gerber's model doesn't treat this as a flaw — it just means the pull to reinvent isn't where your energy naturally goes." }
+  },
+  m: {
+    high: { tier: "Strong — order comes naturally", text: "You gravitate toward structure, predictability, and plans without being told to. Gerber calls this the pragmatist, the part of every business that turns a good idea into something that runs the same way twice. This is the muscle that catches what Visionary energy produces." },
+    mid: { tier: "Present, but reactive", text: "You organize when something demands it, but it's not your first move. Gerber's point: without this instinct running proactively, things get done, but not built to outlast the moment they were done in." },
+    low: { tier: "The quiet gap", text: "Order and planning aren't where you naturally land. Gerber's warning here is specific: without this instinct somewhere close by, ideas and effort rarely compound — each new thing has to be reinvented instead of repeated." }
+  },
+  t: {
+    high: { tier: "Strong — the work itself matters", text: "You're pulled toward doing the thing yourself, and you trust your own hands more than a plan or a pitch. Gerber calls this the technician, and it's also the personality behind what he calls the Fatal Assumption — the belief that because you understand the technical work, you understand a business that does that work. Real strength, real trap." },
+    mid: { tier: "Present, but not the default", text: "You can execute and you take some pride in doing things yourself, but you're not pulled to do everything personally. Gerber would say you're less exposed to the Fatal Assumption than a pure technician, but you'll still feel the itch to grab the tools instead of stepping back." },
+    low: { tier: "Detached from the doing", text: "Personally producing the output isn't where you're pulled. Gerber's flip side warning applies here: without any technician instinct nearby, big ideas can stay ideas — nobody in the picture is drawn to actually make the thing." }
+  }
+};
+
+function showResults() {
+  document.getElementById('quiz-section').classList.add('hidden');
+  document.getElementById('main-header').style.marginBottom = '32px';
+  const results = document.getElementById('results-section');
+  results.classList.remove('hidden');
+
+  const totals = { v: 0, m: 0, t: 0 };
+  questions.forEach((q, idx) => { totals[q.cat] += answers[idx]; });
+
+  const pct = {
+    v: Math.round((totals.v / 40) * 100),
+    m: Math.round((totals.m / 40) * 100),
+    t: Math.round((totals.t / 40) * 100)
+  };
+
+  const tiers = { v: tierFor(pct.v), m: tierFor(pct.m), t: tierFor(pct.t) };
+
+  const sorted = Object.entries(pct).sort((a, b) => b[1] - a[1]);
+  const [thirdCat] = sorted[2];
+  const spread = sorted[0][1] - sorted[2][1];
+
+  // Magnitude label, based purely on how spread out the three scores are
+  let magnitude;
+  if (spread <= 12) magnitude = "Well Balanced";
+  else if (spread <= 19) magnitude = "Slight Lean";
+  else if (spread <= 39) magnitude = "Moderate Lean";
+  else magnitude = "Strong Lean";
+
+  // Match every one of the 7 archetypes against the actual score, closest shape wins
+  const maxDist = Math.sqrt(3 * 100 * 100);
+  const matches = archetypes.map((a, idx) => {
+    const d = Math.sqrt(
+      Math.pow(pct.v - a.target.v, 2) +
+      Math.pow(pct.m - a.target.m, 2) +
+      Math.pow(pct.t - a.target.t, 2)
+    );
+    const matchPct = Math.max(0, Math.min(100, Math.round(100 - (d / maxDist) * 100)));
+    return { idx, archetype: a, matchPct };
+  }).sort((a, b) => b.matchPct - a.matchPct);
+
+  const top = matches[0].archetype;
+  document.getElementById('result-title').textContent = top.name;
+  document.getElementById('magnitude-tag').textContent = magnitude;
+  document.getElementById('profile-desc').textContent = top.body;
+
+  // Top 3 matches
+  const top3Container = document.getElementById('top3-container');
+  top3Container.innerHTML = '';
+  matches.slice(0, 3).forEach((m, i) => {
+    const card = document.createElement('div');
+    card.className = 'match-card';
+    card.innerHTML = `
+      <div class="match-top">
+        <div><span class="match-rank">#${i + 1}</span><span class="match-name">${m.archetype.name}</span></div>
+        <div class="match-pct">${m.matchPct}% match</div>
+      </div>
+      <div class="match-blurb">${m.archetype.short}</div>
+    `;
+    top3Container.appendChild(card);
+  });
+
+  // Full ranking, remaining 4 (or all 7 for full context)
+  const rankingContainer = document.getElementById('full-ranking-container');
+  rankingContainer.innerHTML = '';
+  matches.forEach((m, i) => {
+    const row = document.createElement('div');
+    row.className = 'ranking-row';
+    row.innerHTML = `
+      <div class="ranking-rank">${i + 1}</div>
+      <div class="ranking-name">${m.archetype.name}</div>
+      <div class="ranking-track"><div class="ranking-fill" style="width:${m.matchPct}%;"></div></div>
+      <div class="ranking-pct">${m.matchPct}%</div>
+    `;
+    rankingContainer.appendChild(row);
+  });
+
+  ['v', 'm', 't'].forEach(cat => {
+    document.getElementById('pct-' + cat).textContent = pct[cat] + '%';
+    document.getElementById('tier-' + cat).textContent = tierCopy[cat][tiers[cat]].tier;
+    document.getElementById('text-' + cat).textContent = tierCopy[cat][tiers[cat]].text;
+  });
+
+  const synthesis = document.getElementById('synthesis-text');
+  if (spread <= 12) {
+    synthesis.textContent = "No single personality is overpowering the other two right now. Gerber's caution for this pattern is subtle: balance can still tip under stress, so it's worth noticing which of the three you reach for first when things get hard — that's usually where the tilt will show up eventually.";
+  } else {
+    synthesis.textContent = `${catNames[thirdCat]} is your quietest personality (${pct[thirdCat]}%), and Gerber's model says that's exactly where the business will strain first — not in the personality that's loudest, but in the one that isn't in the room to push back. That doesn't mean becoming a different person; it means either deliberately building a small habit that covers ${catNames[thirdCat].toLowerCase()} work, or partnering with someone whose default setting is what yours isn't.`;
+  }
+
+  drawTriangle(pct);
+
+  // Show native share button only if the browser supports sharing files
+  if (navigator.canShare) {
+    document.getElementById('share-btn').style.display = 'inline-flex';
+  }
+
+  setTimeout(() => {
+    document.getElementById('bar-v').style.width = pct.v + '%';
+    document.getElementById('bar-m').style.width = pct.m + '%';
+    document.getElementById('bar-t').style.width = pct.t + '%';
+  }, 200);
+}
+
+function drawTriangle(pct) {
+  const svg = document.getElementById('triangle-svg');
+  svg.innerHTML = '';
+  const cx = 130, cy = 110, maxR = 85;
+  const angles = { v: -90, m: 30, t: 150 };
+  function pt(cat, value) {
+    const r = (value / 100) * maxR;
+    const rad = angles[cat] * Math.PI / 180;
+    return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+  }
+  function outerPt(cat) {
+    const rad = angles[cat] * Math.PI / 180;
+    return { x: cx + maxR * Math.cos(rad), y: cy + maxR * Math.sin(rad) };
+  }
+
+  const pV = pt('v', pct.v), pM = pt('m', pct.m), pT = pt('t', pct.t);
+
+  const ns = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs) {
+    const e = document.createElementNS(ns, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+
+  [outerPt('v'), outerPt('m'), outerPt('t')].forEach(p => {
+    svg.appendChild(el('line', { x1: cx, y1: cy, x2: p.x, y2: p.y, stroke: '#2a2a2e', 'stroke-width': 1 }));
+  });
+
+  function ringPath(scale) {
+    const a = pt('v', 100 * scale), b = pt('m', 100 * scale), c = pt('t', 100 * scale);
+    return `M ${a.x} ${a.y} L ${b.x} ${b.y} L ${c.x} ${c.y} Z`;
+  }
+  svg.appendChild(el('path', { d: ringPath(0.5), fill: 'none', stroke: '#222224', 'stroke-width': 1 }));
+  svg.appendChild(el('path', { d: ringPath(1), fill: 'none', stroke: '#222224', 'stroke-width': 1 }));
+
+  const dataPath = `M ${pV.x} ${pV.y} L ${pM.x} ${pM.y} L ${pT.x} ${pT.y} Z`;
+  svg.appendChild(el('path', { d: dataPath, fill: 'rgba(224,164,88,0.12)', stroke: '#8a8a8f', 'stroke-width': 1.5 }));
+
+  svg.appendChild(el('circle', { cx: pV.x, cy: pV.y, r: 5, fill: 'var(--accent-v)' }));
+  svg.appendChild(el('circle', { cx: pM.x, cy: pM.y, r: 5, fill: 'var(--accent-m)' }));
+  svg.appendChild(el('circle', { cx: pT.x, cy: pT.y, r: 5, fill: 'var(--accent-t)' }));
+
+  const labelV = outerPt('v'), labelM = outerPt('m'), labelT = outerPt('t');
+  function label(p, text, color, anchor, dy) {
+    const t = el('text', { x: p.x, y: p.y + dy, fill: color, 'font-family': 'DM Mono, monospace', 'font-size': '11px', 'text-anchor': anchor });
+    t.textContent = text;
+    svg.appendChild(t);
+  }
+  label(labelV, 'VISIONARY', '#e0a458', 'middle', -14);
+  label(labelM, 'MANAGER', '#4fb8b0', 'start', 8);
+  label(labelT, 'TECHNICIAN', '#9b7fd4', 'end', 8);
+}
+
+function restart() {
+  current = 0;
+  answers = new Array(questions.length).fill(null);
+  document.getElementById('results-section').classList.add('hidden');
+  document.getElementById('quiz-section').classList.remove('hidden');
+  document.getElementById('main-header').style.marginBottom = '56px';
+  render();
+}
+
+/* ---------- ARCHETYPE LIBRARY ---------- */
+const archetypes = [
+  {
+    name: "The Pure Dreamer",
+    tagline: "All sail, no anchor.",
+    short: "Idea-first and future-facing — your energy is the fuel, but nothing yet is catching what it produces.",
+    target: { v: 90, m: 15, t: 15 },
+    pattern: [["Visionary", "high", "v"], ["Manager", "low", "m"], ["Technician", "low", "t"]],
+    body: "Every day starts with a better idea than the one from yesterday. This is Gerber's Entrepreneurial Seizure in its purest form: someone with real vision acts on it before anything exists to catch what the vision produces. There's no shortage of direction here, and the energy is genuinely contagious — people want to be near it. The business, though, tends to become an extension of the restlessness rather than a structure that can hold still long enough to work.",
+    watch: "<b>Watch for:</b> a trail of half-finished projects, each abandoned the moment a newer, more interesting one shows up.",
+    people: [
+      { name: "Walt Disney (early Laugh-O-Gram / Disney Brothers years)", blurb: "Before his brother Roy built any financial structure around him, Walt was already sketching feature-length ideas nobody thought were possible yet. He filed for bankruptcy once before Mickey Mouse ever showed up, a fairly on-brand start for a pure Visionary." },
+      { name: "Richard Branson", blurb: "Branson has launched Virgin-branded companies into airlines, music, health care, and space, often with limited operational experience in any of them going in. His pattern across five decades has been the same: spot a \"someone should fix this\" moment and jump, structure to be figured out later." },
+      { name: "Elon Musk (Zip2 and PayPal years, 1995–2002)", blurb: "Before Tesla's production discipline or SpaceX's engineering rigor existed, young Musk was already pitching an online city guide and then a digital payments company as world-changing. Colleagues from that era describe someone overflowing with direction and short on operational patience." },
+      { name: "Steve Jobs (Apple I and Apple II years, 1976–1985)", blurb: "The original Apple ran on Jobs's instinct for what a computer could mean to ordinary people, with famously chaotic day-to-day execution underneath it. He was pushed out of his own company in 1985, partly for the very lack of managerial and technical discipline this archetype describes." },
+      { name: "Salvador Dalí", blurb: "Dalí treated his entire life as raw material for reinvention, moving between painting, film, jewelry, and public spectacle without much concern for consistency. He once said he didn't do drugs because \"I am drugs\" — a fairly Pure Dreamer thing to say." },
+      { name: "Leonardo da Vinci", blurb: "Da Vinci's notebooks are packed with flying machines, war engines, and anatomical studies, the overwhelming majority of which he never built or finished. Patrons reportedly grew frustrated waiting on commissions while his attention drifted toward whatever new question had caught him that week." },
+      { name: "Jack Ma (founding year of Alibaba, 1999)", blurb: "Ma pitched a room of eighteen friends on a company that would help small Chinese businesses sell to the world, at a time when he barely had the technical or financial infrastructure to prove it. The idea came years before Alibaba had anything close to the operational machine it eventually became." },
+      { name: "Tony Hsieh (early Zappos vision years)", blurb: "Hsieh became known for insisting Zappos was \"a customer service company that happens to sell shoes,\" a big reframing idea that took years of operational trial and error to actually live up to. He was famous for chasing culture and vision conversations over spreadsheets." },
+      { name: "Larry Page (early Google \"10x thinking\" years)", blurb: "Page pushed early Google toward moonshots like self-driving cars and free global internet balloons, often before there was a clear operational path to either. His standing instruction to teams was reportedly to aim for ideas ten times bigger than the obvious one." },
+      { name: "Nikola Tesla", blurb: "Tesla imagined wireless global power transmission and free energy for everyone decades before the infrastructure or funding model existed to support it. He died largely broke, having repeatedly out-dreamed his own ability to commercialize what he invented." }
+    ]
+  },
+  {
+    name: "The Administrator",
+    tagline: "If it isn't written down, it isn't real.",
+    short: "Order-first and structure-minded — you make chaos survivable, but may defend the status quo too long.",
+    target: { v: 15, m: 90, t: 15 },
+    pattern: [["Manager", "high", "m"], ["Visionary", "low", "v"], ["Technician", "low", "t"]],
+    body: "Order is the whole game. Where a Pure Dreamer sees possibility, an Administrator sees a system that either works correctly or doesn't yet. This is genuinely rare and genuinely valuable — most businesses die from too little of this, not too much. But Gerber's caution is sharp here: a Manager without a Visionary nearby tends to defend whatever already exists rather than ask whether it should exist at all.",
+    watch: "<b>Watch for:</b> comfort with a status quo long after it's stopped being the best available option.",
+    people: [
+      { name: "Tim Cook", blurb: "Cook joined Apple to fix its supply chain and became CEO known less for new product vision than for operational precision, inventory turns, and forecasting discipline. Under his leadership Apple's operations became a case study taught in business schools for exactly this reason." },
+      { name: "Sheryl Sandberg", blurb: "As Facebook's longtime COO, Sandberg was widely credited with building the ad business's operational machinery that turned a fast-growing product into a disciplined revenue engine. Her book \"Lean In\" leans heavily on process, planning, and structured decision-making as career tools." },
+      { name: "Mary Barra", blurb: "Barra rose through GM by way of manufacturing and engineering operations roles before becoming CEO, and she's been characterized throughout her career as detail-oriented and process-first. Her tenure has focused heavily on operational discipline during the company's shift toward electric vehicles." },
+      { name: "Alfred P. Sloan", blurb: "As GM's president in the 1920s, Sloan is credited with inventing the modern divisional management structure that most large corporations still use today. He was famously less interested in cars themselves than in the org chart and reporting systems that let a huge company run predictably." },
+      { name: "Bill Belichick", blurb: "Belichick's reputation as an NFL head coach rests almost entirely on meticulous, situational game-planning rather than flashy scheme or personal charisma. Players and opposing coaches alike describe his preparation process as exhaustingly, famously thorough." },
+      { name: "Katharine Graham", blurb: "As publisher of the Washington Post during Watergate, Graham is remembered less for editorial vision than for the steady, disciplined leadership that held the institution together through enormous pressure. She described her own instinct as holding the organization steady rather than reinventing it." },
+      { name: "Anne Mulcahy", blurb: "Mulcahy took over Xerox during a near-bankruptcy and is widely credited with a methodical, process-driven turnaround rather than a bold reinvention of the business. She rose through the company's operational and sales ranks rather than its product or R&D side." },
+      { name: "Frances Hesselbein", blurb: "As CEO of the Girl Scouts of the USA, Hesselbein is frequently cited in management literature for rebuilding the organization's operations and structure during a period of decline. Peter Drucker reportedly called her one of the best managers he'd ever studied." },
+      { name: "Jamie Dimon", blurb: "Dimon built his reputation at JPMorgan Chase on risk management and operational discipline, famously keeping the bank more conservatively run than peers heading into the 2008 financial crisis. Colleagues describe him as deeply hands-on with the mechanics of how the bank actually operates." },
+      { name: "A.G. Lafley", blurb: "As P&G's CEO, Lafley was known for instituting structured, repeatable innovation processes rather than personally driving big new ideas himself. His approach was widely studied for turning creative work into something the company could reliably systematize." }
+    ]
+  },
+  {
+    name: "The Craftsman",
+    tagline: "Give me the tools, not the org chart.",
+    short: "Hands-first and quality-obsessed — you make things well yourself, but the business depends entirely on you.",
+    target: { v: 15, m: 15, t: 90 },
+    pattern: [["Technician", "high", "t"], ["Visionary", "low", "v"], ["Manager", "low", "m"]],
+    body: "This is the archetype Gerber built the whole book's central warning around: the Fatal Assumption. Technical skill in the work gets quietly mistaken for skill at running a business built around that work. Craftsmen make genuinely excellent things and take real pride in doing so personally. The trouble is that the business becomes a job they work IN, forever, rather than something they own and can eventually step back from.",
+    watch: "<b>Watch for:</b> \"if you want it done right, do it yourself\" as a permanent operating philosophy, not an occasional truth.",
+    people: [
+      { name: "Bob Ross", blurb: "Ross spent his television career doing exactly one thing on camera: painting, personally, in real time, with almost no business or organizational ambition attached to the show itself. The company built around his name and methods was largely run by others after his death." },
+      { name: "Julia Child", blurb: "Child's entire public identity was built on personally demonstrating technique in the kitchen, insisting viewers could master French cooking themselves through repetition and craft. She showed comparatively little interest in scaling herself into a media or restaurant empire the way some contemporaries did." },
+      { name: "Yo-Yo Ma", blurb: "Ma has spent a career almost entirely centered on the physical mastery of a single instrument, still practicing fundamentals decades into global fame. His public statements consistently frame the cello itself, not any business or institution, as the center of his work." },
+      { name: "Steve Wozniak", blurb: "Wozniak personally designed and hand-built the original Apple I and Apple II circuit boards, and has said repeatedly he was never interested in running the company Jobs eventually built. He left day-to-day Apple relatively early to keep tinkering rather than manage." },
+      { name: "Michelangelo", blurb: "Michelangelo reportedly slept in his clothes and skipped meals while personally carving marble for months at a stretch, famously reluctant to delegate even minor finishing work to assistants. His letters show far more interest in the physical stone in front of him than in the Church politics funding it." },
+      { name: "Massimo Bottura", blurb: "Bottura, chef at Osteria Francescana, is known for personally reworking individual dishes hundreds of times before they reach a menu, treating the plate itself as the primary unit of his ambition. Interviews with him focus overwhelmingly on technique and ingredients rather than expansion plans." },
+      { name: "Shigeru Miyamoto", blurb: "The creator of Mario and Zelda has remained personally involved in hands-on game design at Nintendo for decades, reportedly still tinkering with level design details himself rather than only directing others. He's spoken about preferring to stay close to the actual craft of making games." },
+      { name: "Anthony Bourdain (early \"Kitchen Confidential\" kitchen years)", blurb: "Before television, Bourdain spent decades as a working line cook and executive chef, personally producing food under brutal kitchen conditions. His early writing centers almost entirely on technique, discipline, and the physical grind of the work itself." },
+      { name: "Georgia O'Keeffe", blurb: "O'Keeffe painted the same New Mexico landscapes and flowers obsessively for decades, personally reworking her technique rather than delegating or scaling her practice into a broader enterprise. She largely avoided the art-world business and promotion machinery that surrounded her." },
+      { name: "Rembrandt", blurb: "Rembrandt personally mixed his own paints and reworked canvases obsessively, and historical accounts describe him as a poor manager of money and students despite his technical mastery. He died in relative financial difficulty despite being widely regarded as one of the greatest technicians in painting history." }
+    ]
+  },
+  {
+    name: "The Architect",
+    tagline: "Big plans, empty workshop.",
+    short: "Vision plus structure — you can design the whole thing, but someone still has to build it.",
+    target: { v: 75, m: 75, t: 15 },
+    pattern: [["Visionary", "high", "v"], ["Manager", "high", "m"], ["Technician", "low", "t"]],
+    body: "Strong at imagining what could exist and strong at designing how it would run — but light on the pull to actually make anything with their own hands. Architects produce beautiful blueprints, real org charts, real five-year plans. Gerber's model suggests the structure only becomes a business once a technician instinct enters the picture, whether that's grown internally or brought in as a hire.",
+    watch: "<b>Watch for:</b> elaborate systems built for a product or service that never quite gets produced.",
+    people: [
+      { name: "Jeff Bezos", blurb: "Bezos built Amazon on both a sweeping \"everything store\" vision and famously rigorous internal processes, like the six-page narrative memos that replaced slide presentations. He's rarely been the one personally packing boxes or writing code, staying instead in the space between big idea and structured execution." },
+      { name: "Sam Walton", blurb: "Walton's vision for discount retail in small-town America was matched by an obsessive focus on the logistics and distribution systems that made Walmart's model work at scale. He's remembered far more for the systems he built around the idea than for any hands-on retail craft himself." },
+      { name: "Walt Disney (Disneyland and studio-system years, 1950s–60s)", blurb: "By the time Disneyland opened, Walt was operating with real organizational infrastructure behind him, translating sprawling ideas into an actual operating system for theme parks and studio production. This later-career Walt looks structurally different from the founder chasing Laugh-O-Grams decades earlier." },
+      { name: "Howard Schultz", blurb: "Schultz's \"third place\" concept for Starbucks came paired with a highly systemized approach to store design, training, and supply chain that let the idea scale to tens of thousands of locations. He's been far more associated with strategic vision and company structure than with pulling espresso shots himself." },
+      { name: "Reed Hastings", blurb: "Hastings paired Netflix's early bet on streaming's future with an unusually explicit, widely circulated internal \"Netflix Culture Deck\" laying out operating principles. The company's growth has been credited as much to that deliberate cultural system as to the original idea itself." },
+      { name: "Phil Knight", blurb: "Knight's vision for Nike as a performance brand was built out through a highly systemized global supply chain and marketing operation, largely run through others rather than personal craft. His memoir \"Shoe Dog\" focuses heavily on building the operational machine, not making shoes himself." },
+      { name: "Ray Dalio", blurb: "Dalio built Bridgewater around both a distinctive investment philosophy and an unusually explicit, rules-based operating system, published as \"Principles.\" The firm is often described as running more like an engineered process than an intuition-driven trading floor." },
+      { name: "Larry Ellison", blurb: "Ellison built Oracle around an early bet on relational databases paired with an aggressive, highly structured enterprise sales machine. He's been characterized as a big-vision, competitive strategist more than a hands-on engineer in the company's later decades." },
+      { name: "Herb Kelleher", blurb: "Kelleher's low-cost airline concept for Southwest was matched with an unusually deliberate operational and cultural system, from single aircraft type to fast gate turnarounds. He's remembered for building repeatable structure around a genuinely disruptive idea, not for flying the planes." },
+      { name: "Larry Page (later Alphabet restructuring years, 2015 onward)", blurb: "By the time Page reorganized Google into Alphabet, the earlier moonshot instinct was being paired with a deliberate structural bet: separate units, separate management, to protect big ideas from bureaucracy. It's a notably more architectural version of the same person from Google's early \"10x\" years." }
+    ]
+  },
+  {
+    name: "The Restless Craftsman",
+    tagline: "Always building, never repeating.",
+    short: "Idea plus hands, light on structure — lots of real output, little of it repeats.",
+    target: { v: 75, m: 15, t: 75 },
+    pattern: [["Visionary", "high", "v"], ["Technician", "high", "t"], ["Manager", "low", "m"]],
+    body: "Constantly making things, constantly reinventing them. There's real output here, and real ideas behind the output — this pairing looks the most obviously \"productive\" of the seven from the outside. But Gerber's model treats Manager as the stage that locks a good result into a repeatable one, and without it, nothing compounds. Every project starts over from first principles, including the ones that already worked.",
+    watch: "<b>Watch for:</b> reinventing a process you've already solved, simply because it was never written down the first time.",
+    people: [
+      { name: "Elon Musk (current SpaceX/Tesla/X era)", blurb: "Present-day Musk is known both for sweeping public claims about the future and for reportedly sleeping on factory floors during production crunches, personally diving into engineering details. He's also been widely described as resistant to conventional management layers and process, preferring direct, fast, often chaotic intervention." },
+      { name: "Steve Jobs (NeXT and Pixar years, 1985–1996)", blurb: "After leaving Apple, Jobs personally obsessed over NeXT's hardware design down to the smallest detail while chasing a new vision for computing, with far less organizational infrastructure supporting him than he'd later have back at Apple. This middle-career Jobs looks notably different from either the chaotic founder or the more integrated executive he'd later become." },
+      { name: "Anthony Bourdain (later \"Parts Unknown\" travel years)", blurb: "Later in his career, Bourdain personally shaped the look, feel, and voice of each episode himself while constantly reinventing the travel-food show format season to season. Producers have described him as deeply hands-on creatively and notably uninterested in franchise-style repeatable structure." },
+      { name: "Prince", blurb: "Prince played most of the instruments on many of his own records personally, engineered his own sessions, and continually reinvented his sound and persona across decades, often abandoning approaches that were already working. He was famously resistant to conventional label structure, at one point performing with \"SLAVE\" written on his face in protest of it." },
+      { name: "Quentin Tarantino", blurb: "Tarantino personally writes and edits his own films and has said he plans to stop after a self-imposed number, reinventing genre and structure with nearly every release rather than settling into a repeatable formula. His sets are frequently described as intensely hands-on and idiosyncratic rather than conventionally managed productions." },
+      { name: "Thomas Edison", blurb: "Edison personally worked at the lab bench on many of his own inventions and held over a thousand patents, generating new ideas at a relentless pace that reportedly outstripped his business partners' ability to manage the resulting companies. Several of his ventures were later restructured or taken over by people better suited to running them." },
+      { name: "Karl Lagerfeld", blurb: "Lagerfeld personally sketched collections for multiple fashion houses simultaneously for decades, reinventing his own aesthetic constantly rather than settling into one signature style. He was known for chaotic, idiosyncratic creative process rather than conventional structured design management." },
+      { name: "Hayao Miyazaki", blurb: "Miyazaki has personally hand-drawn thousands of animation frames himself across his career, famously perfectionist and prone to reworking entire films close to release. He's announced retirement multiple times only to restart new projects, a pattern colleagues describe as restless rather than settled." },
+      { name: "Coco Chanel", blurb: "Chanel personally cut and pinned garments on models herself for decades, while also repeatedly reinventing womenswear against the conventions of her own earlier work. She closed her fashion house entirely for over a decade before restlessly relaunching it in her seventies." },
+      { name: "Bob Dylan", blurb: "Dylan has reinvented his musical identity repeatedly across six decades, famously alienating fans by going electric in 1965 and shifting styles again many times since, while remaining personally hands-on with songwriting and performance. He's been notably resistant to the industry structure and expectations around him." }
+    ]
+  },
+  {
+    name: "The Reliable Operator",
+    tagline: "Runs beautifully. Same beautiful thing. Forever.",
+    short: "Structure plus hands, light on reinvention — steady and dependable, maybe too comfortable staying the same.",
+    target: { v: 15, m: 75, t: 75 },
+    pattern: [["Manager", "high", "m"], ["Technician", "high", "t"], ["Visionary", "low", "v"]],
+    body: "Organized and hands-on at the same time — things get done, and they get done well, on schedule, by the person who cares most about doing them right. This is a genuinely rare and stable combination. Gerber's caution is quieter than the others: without much Visionary pull, this pairing tends to run the same operation indefinitely, competently, even well past the point where the world around it has moved on.",
+    watch: "<b>Watch for:</b> \"we've always done it this way\" said with total confidence, and total accuracy.",
+    people: [
+      { name: "Ray Kroc", blurb: "Kroc didn't invent the McDonald brothers' burger stand concept; he franchised and systematized it, personally visiting locations to check fry temperatures and counter procedures while building the operational playbook that made it repeatable nationwide. Gerber's own book uses Kroc's McDonald's as its central example of turning craft into a working system." },
+      { name: "Roy Disney", blurb: "While his brother Walt supplied the big ideas, Roy Disney spent decades personally managing the studio's finances and operations, keeping the business solvent enough for Walt's visions to get made. Company histories consistently credit Roy's steady operational discipline as the reason the Disney empire didn't collapse under its own ambition." },
+      { name: "Vince Lombardi", blurb: "Lombardi's coaching legacy rests on relentless, repeatable drilling of fundamentals and disciplined game execution rather than flashy scheme innovation. His famous line, \"practice does not make perfect, only perfect practice makes perfect,\" is a fairly precise description of this archetype." },
+      { name: "Colonel Harland Sanders", blurb: "Sanders personally perfected his fried chicken recipe over years before methodically building a franchise system to replicate it, driving around personally pitching restaurant owners well into his sixties. The business grew through disciplined repetition of a formula he'd already worked out by hand, not through reinventing the product." },
+      { name: "Julia Morgan", blurb: "As one of the first licensed female architects in California, Morgan personally oversaw construction details on projects like Hearst Castle while running a highly organized, disciplined practice for decades. She was known for meticulous craftsmanship paired with dependable, repeatable project management rather than radical stylistic reinvention." },
+      { name: "Warren Buffett", blurb: "Buffett has applied essentially the same disciplined, patient value-investing process for over sixty years, personally reading through company filings himself rather than delegating the core analysis. He's been notably resistant to chasing new trends, sticking instead to a well-worn, repeatable method." },
+      { name: "Fred Rogers", blurb: "Rogers personally wrote, performed, and oversaw the same core format of \"Mister Rogers' Neighborhood\" for decades with remarkably little change to its structure or approach. He was known for meticulous, hands-on attention to every detail of each episode rather than expanding into new formats or ventures." },
+      { name: "Bill Gates (Gates Foundation years, 2008 onward)", blurb: "Since stepping back from day-to-day Microsoft work, Gates has run his foundation with a heavily systemized, metrics-driven operating approach while personally reading deeply into the technical details of global health and development. It's a notably steadier, more structured mode than the young, combative Microsoft founder of decades earlier." },
+      { name: "Anna Wintour", blurb: "Wintour has run Vogue with an unusually consistent editorial process and aesthetic for over three decades, personally reviewing granular details of each issue while rarely deviating from her established formula. Colleagues describe her operating style as extremely disciplined and repeatable rather than experimental." },
+      { name: "Martha Stewart", blurb: "Stewart built a media and product empire on personally demonstrating domestic craft in exacting detail, paired with a highly systemized approach to publishing, licensing, and production schedules. Her brand has stayed remarkably consistent in format and tone across decades rather than repeatedly reinventing itself." }
+    ]
+  },
+  {
+    name: "The Integrated Entrepreneur",
+    tagline: "All three in the room, taking turns.",
+    short: "All three roughly in balance — rare, and the hardest state to hold onto under pressure.",
+    target: { v: 60, m: 60, t: 60 },
+    pattern: [["Visionary", "mid", "v"], ["Manager", "mid", "m"], ["Technician", "mid", "t"]],
+    body: "This is the shape Gerber holds up as the actual goal of the book — not because each personality is individually weaker here, but because none of the three is drowning out the other two. In practice this looks like someone who can dream, then plan, then execute, and knows which hat they're wearing at any given moment. It's the rarest pattern to land on naturally and, by Gerber's own account, the hardest to sustain once real pressure hits.",
+    watch: "<b>Watch for:</b> balance quietly tipping toward whichever personality you reach for first under stress.",
+    people: [
+      { name: "Oprah Winfrey", blurb: "Winfrey has combined a strong instinct for what audiences need next (launching OWN, Weight Watchers investments, her book club) with disciplined business operations at Harpo and hands-on involvement in her own interviewing and hosting craft. Biographers frequently point to this three-way balance as central to her longevity compared to peers who leaned harder into just one mode." },
+      { name: "Steve Jobs (return to Apple, 1997–2011)", blurb: "The Jobs who returned to Apple paired his original visionary instincts with real operational discipline, largely by bringing in Tim Cook to run supply chain, while staying personally, obsessively hands-on with product design reviews himself. This later-career version looks structurally different from either the chaotic founder or the restless NeXT-era Jobs in between." },
+      { name: "Indra Nooyi", blurb: "As PepsiCo's CEO, Nooyi paired a long-term strategic vision (\"Performance with Purpose\") with structured operational execution and reportedly stayed personally engaged in product and packaging details. She's frequently cited as an example of an executive who didn't let any one of the three modes dominate the others." },
+      { name: "Serena Williams", blurb: "Williams paired an elite, personally maintained physical craft with a highly disciplined training and business regimen, while also showing visionary instincts in building ventures like Serena Ventures well before most athletes treated investing as part of their brand. Her career is often described as balancing all three in a way that's unusual even among top athletes." },
+      { name: "Jack Welch", blurb: "Welch ran GE with a strong strategic vision for reshaping the company's portfolio, alongside a famously rigorous management system (forced ranking, Six Sigma), while staying personally, deeply involved in evaluating individual leaders. He's frequently studied precisely because he didn't rely on just one of the three modes." },
+      { name: "Estée Lauder", blurb: "Lauder personally tested and mixed early cosmetic formulas by hand, had the visionary instinct to give away free samples when nobody else in the industry did, and built a highly organized global distribution and sales system around both. Company histories describe all three instincts as present from the company's earliest days." },
+      { name: "Michael Jordan", blurb: "Jordan maintained an obsessively disciplined personal training and competitive routine, paired with real strategic vision in building the Jordan Brand into an ongoing business well past his playing career. Teammates and biographers describe both his hands-on competitive craft and his business instincts as unusually deliberate for an athlete of his era." },
+      { name: "Beyoncé", blurb: "Beyoncé is personally involved in choreography and vocal production details, runs a highly structured business operation through Parkwood, and has repeatedly reinvented her artistic direction across eras (from Destiny's Child through \"Renaissance\"). Collaborators consistently describe her as hands-on with the smallest details while also driving the larger creative vision." },
+      { name: "LeBron James", blurb: "James pairs an intensely disciplined personal training regimen with business ventures like SpringHill Company that reflect real strategic vision beyond basketball, while staying personally involved in the operational decisions behind both. He's frequently cited as unusually balanced across on-court craft and off-court business structure." },
+      { name: "Sara Blakely", blurb: "Blakely personally tested early Spanx prototypes on herself before building the product, paired original consumer insight with a deliberately built, disciplined operating structure as the company scaled. She's cited often as an example of a founder who stayed hands-on with the product while also building real organizational systems around it." }
+    ]
+  }
+];
+
+function renderArchetypes() {
+  const container = document.getElementById('archetype-list');
+  const catColorVar = { v: 'var(--accent-v)', m: 'var(--accent-m)', t: 'var(--accent-t)' };
+  archetypes.forEach((a, i) => {
+    const card = document.createElement('div');
+    card.className = 'archetype-card';
+
+    const chips = a.pattern.map(([label, level, cat]) => {
+      const color = catColorVar[cat];
+      return `<span class="pattern-chip" style="color:${color}; border-color:${color};">${label} &middot; ${level}</span>`;
+    }).join('');
+
+    const peopleId = 'people-' + i;
+    const peopleRows = a.people.map(p => `
+      <div class="person-row">
+        <div class="person-name">${p.name}</div>
+        <div class="person-blurb">${p.blurb}</div>
+      </div>
+    `).join('');
+
+    card.innerHTML = `
+      <div class="archetype-top">
+        <div class="archetype-name">${a.name}</div>
+        <div class="archetype-number">${String(i + 1).padStart(2, '0')} / 07</div>
+      </div>
+      <div class="archetype-tagline">${a.tagline}</div>
+      <div class="archetype-pattern">${chips}</div>
+      <div class="archetype-body">${a.body}</div>
+      <div class="archetype-watch">${a.watch}</div>
+      <button class="people-toggle" onclick="togglePeople('${peopleId}')">Real people often characterized this way &darr;</button>
+      <div class="people-list" id="${peopleId}">${peopleRows}</div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function togglePeople(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+
+/* ---------- SCREENSHOT / SHARE ---------- */
+async function captureResultsCanvas() {
+  const el = document.getElementById('results-capture-area');
+  return await html2canvas(el, {
+    backgroundColor: '#161618',
+    scale: 2,
+    useCORS: true
+  });
+}
+
+function setSaveStatus(msg, clearAfter) {
+  const el = document.getElementById('save-status');
+  el.textContent = msg;
+  if (clearAfter) setTimeout(() => { if (el.textContent === msg) el.textContent = ''; }, clearAfter);
+}
+
+async function downloadResultsImage() {
+  try {
+    setSaveStatus('Capturing your results…');
+    const canvas = await captureResultsCanvas();
+    const link = document.createElement('a');
+    link.download = 'my-emyth-vmt-results.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    setSaveStatus('Saved as an image.', 2500);
+  } catch (e) {
+    setSaveStatus('Could not capture the image in this browser.', 3500);
+  }
+}
+
+async function shareResultsImage() {
+  try {
+    setSaveStatus('Preparing your results…');
+    const canvas = await captureResultsCanvas();
+    canvas.toBlob(async (blob) => {
+      const file = new File([blob], 'my-emyth-vmt-results.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: 'My Visionary / Manager / Technician Results',
+            text: "Here's my Entrepreneurial Personality result from the E-Myth quiz."
+          });
+          setSaveStatus('Shared.', 2000);
+        } catch (err) {
+          setSaveStatus('');
+        }
+      } else {
+        downloadResultsImage();
+      }
+    });
+  } catch (e) {
+    setSaveStatus('Could not prepare the image to share.', 3500);
+  }
+}
+
+renderArchetypes();
+render();
+</script>
+</body>
+</html>
