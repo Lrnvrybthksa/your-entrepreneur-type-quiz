@@ -734,6 +734,8 @@
     grid-template-columns: 1fr 1fr;
     gap: 12px;
   }
+  .directory-grid.extra { display: none; }
+  .directory-grid.extra.open { display: grid; }
   .directory-person {
     background: var(--card);
     border: 1px solid var(--border);
@@ -751,6 +753,21 @@
     line-height: 1.6;
     color: var(--muted);
   }
+  .directory-expand-btn {
+    display: block;
+    margin: 12px auto 0;
+    background: none;
+    border: 1px dashed var(--border);
+    color: var(--muted);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .directory-expand-btn:hover { color: var(--text); border-color: var(--muted); }
 
   @media (max-width: 640px) {
     .directory-grid { grid-template-columns: 1fr; }
@@ -1299,31 +1316,61 @@ const archetypes = [
         { name: "Richard Branson", blurb: "A serial founder who has launched Virgin into airlines, music, and space with minimal operating experience in any of them going in." },
         { name: "Elon Musk (Zip2 and PayPal years, 1995–2002)", blurb: "Pitched an online city guide and then a digital payments company as world-changing, years before either had real operational infrastructure." },
         { name: "Jack Ma (founding year of Alibaba, 1999)", blurb: "Pitched a room of eighteen friends on a company that would help small Chinese businesses sell to the world, before the company had any real scale." },
-        { name: "Tony Hsieh (early Zappos vision years)", blurb: "Pushed the idea that Zappos was \"a customer service company that happens to sell shoes\" years before operations caught up to the vision." }
+        { name: "Tony Hsieh (early Zappos vision years)", blurb: "Pushed the idea that Zappos was \"a customer service company that happens to sell shoes\" years before operations caught up to the vision." },
+        { name: "Steve Jobs (Apple I and Apple II years, 1976–1985)", blurb: "Ran the original Apple on instinct for what a computer could mean to ordinary people, with famously chaotic execution underneath." },
+        { name: "Larry Page (early Google \"10x thinking\" years)", blurb: "Pushed early Google toward moonshots like self-driving cars and balloon internet before there was a clear operational path to either." },
+        { name: "Adam Neumann (early WeWork vision years)", blurb: "Pitched a sweeping vision for shared office space years before the business model behind it was proven out." },
+        { name: "Travis Kalanick (early Uber years)", blurb: "Pushed an aggressive, expand-everywhere vision for ride-sharing well ahead of the regulatory and operational scaffolding to support it." },
+        { name: "Masayoshi Son", blurb: "Has bet SoftBank's fortunes repeatedly on sweeping visions of the future, famously more focused on scale of ambition than near-term discipline." },
+        { name: "P.T. Barnum", blurb: "Built an entertainment-business empire on one bold promotional idea after another, more focused on the next spectacle than a steady structure." }
       ],
       "Entertainment & Media": [
         { name: "Walt Disney (early Laugh-O-Gram / Disney Brothers years)", blurb: "Sketched feature-length ideas nobody thought were possible yet, and went bankrupt once before Mickey Mouse ever appeared." },
         { name: "George Lucas (pre-merchandising-empire \"Star Wars\" pitch years)", blurb: "Spent years shopping around a strange space-fantasy idea most studios passed on, long before any franchise infrastructure existed." },
         { name: "Oprah Winfrey (early local-anchor and syndication years)", blurb: "Pushed to build a show around her own personal instincts well before Harpo's later operational machinery existed." },
-        { name: "Rick Rubin", blurb: "A producer known for chasing whatever creative direction feels most alive in the moment, famously uninterested in formula or repeatable process." }
+        { name: "Rick Rubin", blurb: "A producer known for chasing whatever creative direction feels most alive in the moment, famously uninterested in formula or repeatable process." },
+        { name: "Ryan Murphy", blurb: "Is known for pitching wildly ambitious new show concepts season after season rather than settling into one repeatable format." },
+        { name: "Tyler Perry (early self-funded touring-play years)", blurb: "Kept chasing a bold, unconventional vision for Black theater and film years before he had the studio infrastructure to support it." },
+        { name: "James Cameron", blurb: "Is known for chasing technically impossible film ideas, often betting years on unproven technology rather than a repeatable production formula." },
+        { name: "Ava DuVernay (early independent-filmmaking years)", blurb: "Pursued ambitious storytelling ideas through self-distribution before the industry infrastructure existed to support her vision." },
+        { name: "Jim Henson", blurb: "Kept inventing new puppetry and television concepts restlessly rather than settling into one format." },
+        { name: "Lorne Michaels (early SNL pitch years)", blurb: "Pitched a bizarre, untested late-night sketch show format to network executives who were skeptical it could work." }
       ],
       "Sports": [
         { name: "Bill Veeck", blurb: "A baseball team owner remembered for wild, constantly-changing promotional stunts more than for disciplined front-office structure." },
         { name: "Mark Cuban (early Mavericks ownership years)", blurb: "Bought the team on instinct and reshaped the fan experience with a steady stream of new ideas rather than a fixed operating playbook." },
         { name: "Deion Sanders", blurb: "Has repeatedly reinvented his own career across two pro sports and now coaching, chasing the next bold move more than one settled path." },
-        { name: "Vince McMahon", blurb: "Built WWE's spectacle-driven identity by constantly generating new storylines and gimmicks rather than settling into a fixed format." }
+        { name: "Vince McMahon", blurb: "Built WWE's spectacle-driven identity by constantly generating new storylines and gimmicks rather than settling into a fixed format." },
+        { name: "Chad \"Ochocinco\" Johnson", blurb: "Constantly generated new personal-brand publicity ideas throughout his NFL career, often chasing the next stunt over a steady plan." },
+        { name: "Ted Turner (as Atlanta Braves owner)", blurb: "Bought a struggling baseball team on instinct and treated ownership as a stage for bold, unconventional ideas." },
+        { name: "Al Davis (early Raiders ownership years)", blurb: "Pushed an unconventional, rule-breaking vision for how a football franchise could operate, clashing repeatedly with the league's structure." },
+        { name: "Danica Patrick", blurb: "Pushed to break into male-dominated racing on personal conviction and public visibility more than through a conventional development pipeline." },
+        { name: "Muhammad Ali", blurb: "Was as known for bold, restless self-reinvention and prediction as for boxing itself, chasing the next big statement over a fixed plan." },
+        { name: "Curt Flood", blurb: "Challenged baseball's entire structural system on principle, prioritizing a bold idea over his own career stability." }
       ],
       "Science, Invention & History": [
         { name: "Nikola Tesla", blurb: "Imagined wireless global power transmission decades before the infrastructure existed, and died broke having repeatedly out-dreamed his own ability to commercialize his ideas." },
         { name: "Leonardo da Vinci", blurb: "Filled notebooks with flying machines and war engines, the overwhelming majority of which he never built or finished." },
         { name: "Buckminster Fuller", blurb: "Proposed wildly ambitious designs like geodesic domes and floating cities, and was famously undisciplined about the business side of bringing them to life." },
-        { name: "Alexander the Great", blurb: "Built an empire at a relentless pace on sheer ambition, and left no clear succession plan, so it fractured almost immediately after his death." }
+        { name: "Alexander the Great", blurb: "Built an empire at a relentless pace on sheer ambition, and left no clear succession plan, so it fractured almost immediately after his death." },
+        { name: "Christopher Columbus", blurb: "Pursued an unproven, widely-doubted westward route on conviction alone, with the operational side famously improvised." },
+        { name: "Johannes Kepler", blurb: "Chased planetary-motion theories most contemporaries dismissed, prioritizing the idea over practical acceptance for years." },
+        { name: "Ferdinand Magellan", blurb: "Set out on a round-the-world voyage on a bold idea with severely underprepared logistics; only one of five ships made it back." },
+        { name: "H.G. Wells", blurb: "Spent a career imagining technologies and futures decades before any of it was remotely feasible to build." },
+        { name: "Marco Polo", blurb: "Pursued a restless, decades-long journey east on curiosity and ambition more than a structured plan." },
+        { name: "Jules Verne", blurb: "Imagined submarines and moon travel as vivid, detailed ideas long before the engineering existed to build them." }
       ],
       "Arts & Culture": [
         { name: "Salvador Dalí", blurb: "Treated his entire life as material for reinvention, moving between painting, film, and public spectacle without much concern for consistency." },
         { name: "Andy Warhol", blurb: "Constantly generated new provocative concepts and reinvented his own persona, prioritizing the next idea over refining any single body of work." },
         { name: "Yayoi Kusama", blurb: "Has relentlessly generated new immersive art concepts across seven decades, always chasing the next expression of an idea." },
-        { name: "Frank Lloyd Wright", blurb: "Designed wildly ambitious buildings and was famously undisciplined with budgets and client relationships, prioritizing vision over practical constraints." }
+        { name: "Frank Lloyd Wright", blurb: "Designed wildly ambitious buildings and was famously undisciplined with budgets and client relationships, prioritizing vision over practical constraints." },
+        { name: "Antoni Gaudí", blurb: "Pursued wildly unconventional architectural visions that took generations longer to build than any practical plan accounted for." },
+        { name: "Yoko Ono", blurb: "Has spent decades generating conceptual art ideas built around imagination and instruction rather than a fixed medium or repeatable practice." },
+        { name: "David Bowie", blurb: "Constantly reinvented artistic personas and musical directions across decades, chasing the next idea over a consistent formula." },
+        { name: "Björk", blurb: "Has pursued increasingly unconventional, technology-driven creative concepts, prioritizing the idea's ambition over commercial predictability." },
+        { name: "Christo and Jeanne-Claude", blurb: "Spent decades chasing enormous, logistically absurd public art ideas purely because the idea itself was compelling." },
+        { name: "Marina Abramović", blurb: "Has spent a career generating radical new performance-art concepts, often more invested in the idea's boldness than in repeating a proven format." }
       ]
     }
   },
@@ -1352,31 +1399,61 @@ const archetypes = [
         { name: "Tim Cook", blurb: "Joined Apple to fix its supply chain and became CEO known for operational precision more than new product vision." },
         { name: "Sheryl Sandberg", blurb: "Built Facebook's disciplined ad-operations machinery as its longtime COO." },
         { name: "Mary Barra", blurb: "Rose through GM's manufacturing and engineering operations before becoming a CEO known for process discipline." },
-        { name: "Alfred P. Sloan", blurb: "Invented the modern divisional management structure that most large corporations still use today." }
+        { name: "Alfred P. Sloan", blurb: "Invented the modern divisional management structure that most large corporations still use today." },
+        { name: "Satya Nadella (early Microsoft cloud-operations years)", blurb: "Rebuilt Microsoft's internal culture and structure methodically before any bold new product bets got much attention." },
+        { name: "Doug McMillon", blurb: "Has run Walmart's massive logistics operation with an emphasis on incremental process refinement over reinvention." },
+        { name: "Meg Whitman (eBay operational-scaling years)", blurb: "Is credited with building the disciplined operational systems that scaled eBay from startup to a mature marketplace." },
+        { name: "Lou Gerstner (IBM turnaround years)", blurb: "Is remembered for a famously process-driven, unglamorous operational turnaround of IBM rather than any single bold new idea." },
+        { name: "Ursula Burns", blurb: "Rose through Xerox's manufacturing and operations ranks and is known for disciplined, process-first leadership." },
+        { name: "Frederick Winslow Taylor", blurb: "Pioneered \"scientific management,\" the foundational discipline for systemizing and measuring workplace efficiency." }
       ],
       "Entertainment & Media": [
         { name: "Robert Iger (early ABC and Disney operations career)", blurb: "Built his reputation managing network scheduling and operations, long before becoming Disney's more visionary later-era CEO." },
         { name: "Barry Diller", blurb: "Built and reorganized several media companies around disciplined operating structures rather than personal creative output." },
         { name: "Ari Emanuel", blurb: "Built WME into an entertainment powerhouse largely through aggressive, structured deal-making and operational consolidation." },
-        { name: "Katharine Graham (Watergate-era leadership)", blurb: "Is remembered less for editorial vision than for the steady, disciplined leadership that held the Washington Post together through Watergate." }
+        { name: "Katharine Graham (Watergate-era leadership)", blurb: "Is remembered less for editorial vision than for the steady, disciplined leadership that held the Washington Post together through Watergate." },
+        { name: "Lorne Michaels", blurb: "Has run Saturday Night Live's same weekly production structure for nearly five decades." },
+        { name: "William Paley (early CBS structural-building years)", blurb: "Built CBS's early affiliate and programming structure into a highly organized, repeatable system." },
+        { name: "Roone Arledge", blurb: "Built ABC Sports' broadcast operations into a highly organized, influential production system." },
+        { name: "Judy McGrath", blurb: "Is known for the disciplined programming systems that kept MTV's brand consistent for years." },
+        { name: "Nina Tassler", blurb: "Is known for structured, methodical programming decisions during her years running CBS entertainment." },
+        { name: "Michael Eisner (early Paramount operations career)", blurb: "Built a reputation for disciplined content-scheduling operations at Paramount before his later, more visionary Disney era." }
       ],
       "Sports": [
         { name: "Bill Belichick", blurb: "Built an NFL coaching legacy on meticulous, situational game-planning rather than personal charisma or flashy scheme." },
         { name: "Nick Saban", blurb: "Is known across college football for \"the Process,\" an exhaustively repeatable system-first approach to running a program." },
         { name: "Pat Summitt", blurb: "Built the Tennessee women's basketball dynasty on relentless, disciplined program structure rather than improvisation." },
-        { name: "Theo Epstein", blurb: "Rebuilt two historically struggling baseball franchises through methodical, analytics-driven organizational systems." }
+        { name: "Theo Epstein", blurb: "Rebuilt two historically struggling baseball franchises through methodical, analytics-driven organizational systems." },
+        { name: "Tony La Russa", blurb: "Is known across baseball for detailed, methodical in-game strategic systems and roster management." },
+        { name: "Anson Dorrance", blurb: "Built North Carolina women's soccer into a dynasty through a highly repeatable, disciplined program structure." },
+        { name: "Geno Auriemma", blurb: "Has run UConn women's basketball on a remarkably consistent, disciplined program system for decades." },
+        { name: "Joe Torre", blurb: "Was known for calm, methodical in-game management and a steady, repeatable approach across a long managerial career." },
+        { name: "Billy Beane", blurb: "Reshaped how baseball front offices operate through a disciplined, data-driven system for building rosters." },
+        { name: "Dean Smith", blurb: "Built North Carolina basketball on a famously repeatable, structured system passed down through generations of assistant coaches." }
       ],
       "Science, Invention & History": [
         { name: "Florence Nightingale", blurb: "Pioneered the systemization of hospital sanitation and record-keeping, turning nursing into a disciplined, data-driven practice." },
         { name: "Robert Moses", blurb: "Reshaped New York City's infrastructure through decades of methodical, relentless bureaucratic planning and construction." },
         { name: "Eli Whitney", blurb: "Is credited with pioneering interchangeable-parts manufacturing, a systemization breakthrough as significant as the cotton gin itself." },
-        { name: "Frances Hesselbein", blurb: "Rebuilt the Girl Scouts of the USA's operations during a period of decline, work Peter Drucker called some of the best management he'd studied." }
+        { name: "Frances Hesselbein", blurb: "Rebuilt the Girl Scouts of the USA's operations during a period of decline, work Peter Drucker called some of the best management he'd studied." },
+        { name: "Andrew Carnegie (steel-operations systemization years)", blurb: "Systemized steel production into one of the most efficient industrial operations of his era." },
+        { name: "John D. Rockefeller (accounting-discipline side)", blurb: "Built Standard Oil's internal accounting and refining operations into an unusually disciplined system." },
+        { name: "Herbert Hoover (relief-operations years)", blurb: "Organized large-scale, systemized humanitarian relief efforts with exacting logistical discipline before entering politics." },
+        { name: "Peter Drucker", blurb: "Spent his career studying and codifying the discipline of organizational management, foundational to how the field defines order." },
+        { name: "Mary Parker Follett", blurb: "Helped formalize early ideas about organizational structure and coordination decades before they became standard practice." },
+        { name: "James Watt (manufacturing-systemization side)", blurb: "Paired his steam-engine breakthroughs with a disciplined, repeatable manufacturing partnership that industrialized the invention." }
       ],
       "Arts & Culture": [
         { name: "Sol LeWitt", blurb: "Created his art through detailed written instructions and systematic rules, treating the process itself as more important than his own hand." },
         { name: "Twyla Tharp", blurb: "Has built her choreography career on rigid, structured daily creative rituals, treating discipline itself as core to the work." },
         { name: "Le Corbusier", blurb: "Developed codified, modular design systems and theories that turned architecture into something closer to a repeatable formula." },
-        { name: "Piet Mondrian", blurb: "Developed a strict, systemized visual grammar of grids and primary colors that governed nearly everything he painted." }
+        { name: "Piet Mondrian", blurb: "Developed a strict, systemized visual grammar of grids and primary colors that governed nearly everything he painted." },
+        { name: "Agnes Martin", blurb: "Developed a strict, repeatable grid-based system for her paintings, applying the same disciplined format across decades of work." },
+        { name: "Anni Albers", blurb: "Approached textile art through rigorous, systemized technical processes rooted in her Bauhaus training." },
+        { name: "Josef Albers", blurb: "Spent decades systematically studying color relationships through a strict, repeatable series of square-in-square paintings." },
+        { name: "Ludwig Mies van der Rohe", blurb: "Reduced architecture to a disciplined, repeatable modular system under the principle \"less is more.\"" },
+        { name: "Chuck Close", blurb: "Used an extremely systemized, grid-based technique to build his large-scale portraits, applying the same method for decades." },
+        { name: "Bridget Riley", blurb: "Has applied a rigorous, mathematically systemized approach to optical art built on precise, repeatable visual formulas." }
       ]
     }
   },
@@ -1405,31 +1482,61 @@ const archetypes = [
         { name: "Steve Wozniak", blurb: "Personally designed and hand-built the original Apple I and Apple II circuit boards, and never wanted to run the company Jobs eventually built." },
         { name: "Dave Thomas (Wendy's founder)", blurb: "Stayed personally attached to the food long after the company had scaled, famously appearing in his own commercials talking about the burgers themselves." },
         { name: "Milton Hershey", blurb: "Personally obsessed over chocolate-making formulas and processes for years before the business side of his company caught up." },
-        { name: "Enzo Ferrari", blurb: "Was reportedly more interested in the engineering and racing performance of his cars personally than in the business of selling them." }
+        { name: "Enzo Ferrari", blurb: "Was reportedly more interested in the engineering and racing performance of his cars personally than in the business of selling them." },
+        { name: "Karl Benz", blurb: "Personally obsessed over the mechanical engineering of his early automobiles more than the business of scaling their production." },
+        { name: "The Wright Brothers", blurb: "Personally built and rebuilt their own flying machines by hand through years of trial and error before any commercial aviation business existed." },
+        { name: "Ferdinand Porsche", blurb: "Personally engineered and test-drove his own car designs, famously more interested in the machine than the business around it." },
+        { name: "James Cash Penney (early hands-on retail years)", blurb: "Personally worked the counter and managed store details himself in his early stores before any franchise structure existed." },
+        { name: "Charles Goodyear", blurb: "Personally spent years experimenting by hand with rubber vulcanization, notoriously poor at the business side despite his technical breakthrough." },
+        { name: "Levi Strauss", blurb: "Personally focused on the durability and construction of the work pants he made before the company became a major brand." }
       ],
       "Entertainment & Media": [
         { name: "Bob Ross", blurb: "Spent his television career doing exactly one thing on camera: painting, personally, in real time." },
         { name: "Julia Child", blurb: "Built her identity on personally demonstrating cooking technique, insisting viewers could master the craft through repetition." },
         { name: "Anthony Bourdain (early \"Kitchen Confidential\" kitchen years)", blurb: "Spent decades as a working line cook, personally producing food under brutal conditions before television." },
-        { name: "Wolfgang Puck (early hands-on Spago years)", blurb: "Personally ran the kitchen and developed dishes himself in Spago's early years, before the large restaurant-group structure that came later." }
+        { name: "Wolfgang Puck (early hands-on Spago years)", blurb: "Personally ran the kitchen and developed dishes himself in Spago's early years, before the large restaurant-group structure that came later." },
+        { name: "Gordon Ramsay (early hands-on chef years)", blurb: "Personally trained for years in professional kitchens before the television and restaurant-empire side of his career took over." },
+        { name: "Ina Garten", blurb: "Built her reputation on personally, meticulously testing recipes herself in her own kitchen before anything else." },
+        { name: "David Chang (early Momofuku years)", blurb: "Personally ran the kitchen and developed dishes himself in Momofuku's early days before the restaurant group grew." },
+        { name: "Jiro Ono", blurb: "Has spent a career personally perfecting the same sushi craft daily for decades, famously resistant to changing his hands-on method." },
+        { name: "Thomas Keller", blurb: "Is known for personally obsessing over exacting technique and precision in his own kitchens." },
+        { name: "Grant Achatz", blurb: "Personally pushes the technical boundaries of his own cooking craft, treating each dish as a hands-on experiment." }
       ],
       "Sports": [
         { name: "Kobe Bryant", blurb: "Was famous for obsessive, personally-run extra training sessions long after he'd already mastered the game, chasing technical perfection." },
         { name: "Tom Brady", blurb: "Was widely described as personally, meticulously maintaining his own training and recovery regimen well into his 40s." },
         { name: "Serena Williams (playing-craft years)", blurb: "Was often described by coaches as personally obsessive about small technical details in her own stroke mechanics." },
-        { name: "Simone Biles", blurb: "Is known for personally perfecting gymnastics elements so difficult that several are now named after her." }
+        { name: "Simone Biles", blurb: "Is known for personally perfecting gymnastics elements so difficult that several are now named after her." },
+        { name: "Michael Phelps", blurb: "Was known for personally obsessive attention to technical details in his own stroke mechanics across a uniquely long career." },
+        { name: "Roger Federer", blurb: "Is often described by coaches as personally perfectionist about small technical refinements in his own game late into his career." },
+        { name: "Nadia Comăneci", blurb: "Personally perfected gymnastics elements so difficult they redefined what was considered possible in the sport." },
+        { name: "Steph Curry", blurb: "Is known for personally obsessive extra shooting practice, reportedly logging hundreds of makes beyond any team-required session." },
+        { name: "Kareem Abdul-Jabbar", blurb: "Personally perfected a single signature shot, the skyhook, through decades of obsessive individual practice." },
+        { name: "Usain Bolt", blurb: "Personally focused obsessively on start-technique refinement throughout his sprinting career despite already being the fastest man alive." }
       ],
       "Science, Invention & History": [
         { name: "Michelangelo", blurb: "Reportedly slept in his clothes while personally carving marble for months, famously reluctant to delegate even minor finishing work." },
         { name: "Johannes Gutenberg", blurb: "Personally worked out the metallurgy and mechanics of movable type printing through years of hands-on experimentation." },
         { name: "George Washington Carver", blurb: "Spent his career personally running hands-on agricultural experiments rather than building a business empire around his findings." },
-        { name: "Rembrandt", blurb: "Personally mixed his own paints and reworked canvases obsessively, and died in financial difficulty despite his technical mastery." }
+        { name: "Rembrandt", blurb: "Personally mixed his own paints and reworked canvases obsessively, and died in financial difficulty despite his technical mastery." },
+        { name: "Antonie van Leeuwenhoek", blurb: "Personally ground his own microscope lenses by hand and spent decades personally observing specimens rather than building an institution around his work." },
+        { name: "Louis Pasteur (lab-craft years)", blurb: "Personally ran meticulous, hands-on experiments in his own laboratory for years before his findings became institutionalized." },
+        { name: "Vincent van Gogh", blurb: "Personally painted obsessively, often multiple canvases a week, entirely uninterested in the business side of selling his work." },
+        { name: "Claude Monet", blurb: "Personally painted the same water lily pond hundreds of times over decades, endlessly refining his own technique." },
+        { name: "Auguste Rodin", blurb: "Personally sculpted and re-sculpted works like \"The Thinker\" for years, notoriously particular about his own hands-on process." },
+        { name: "Benvenuto Cellini", blurb: "Personally obsessed over the technical craft of goldsmithing and sculpture, famously indifferent to business or courtly politics." }
       ],
       "Arts & Culture": [
         { name: "Yo-Yo Ma", blurb: "Has spent a career centered on the physical mastery of a single instrument, still practicing fundamentals decades into global fame." },
         { name: "Massimo Bottura", blurb: "Is known for personally reworking individual dishes hundreds of times before they reach the menu at Osteria Francescana." },
         { name: "Shigeru Miyamoto", blurb: "Has remained personally involved in hands-on game design at Nintendo for decades rather than only directing others." },
-        { name: "Georgia O'Keeffe", blurb: "Painted the same New Mexico landscapes obsessively for decades, personally reworking her technique rather than scaling her practice." }
+        { name: "Georgia O'Keeffe", blurb: "Painted the same New Mexico landscapes obsessively for decades, personally reworking her technique rather than scaling her practice." },
+        { name: "Frida Kahlo", blurb: "Personally painted deeply autobiographical work through physical pain over decades, largely uninterested in scaling a business around her art." },
+        { name: "Hokusai", blurb: "Personally kept refining his woodblock printing technique into his 80s, reportedly still dissatisfied with his own mastery near the end of his life." },
+        { name: "Glenn Gould", blurb: "Personally obsessed over exacting technical control at the piano, famously withdrawing from public performance to focus purely on the craft of recording." },
+        { name: "Ansel Adams", blurb: "Personally spent hours in the darkroom perfecting the technical printing process behind a single photograph." },
+        { name: "Pina Bausch", blurb: "Personally developed and refined her choreographic technique through direct, hands-on work with dancers rather than delegating creative control." },
+        { name: "Ludwig van Beethoven (later, deaf-composing years)", blurb: "Personally continued composing and revising his own scores obsessively even after losing his hearing, refusing to delegate the technical work." }
       ]
     }
   },
@@ -1458,31 +1565,61 @@ const archetypes = [
         { name: "Jeff Bezos", blurb: "Built Amazon on both a sweeping \"everything store\" vision and famously rigorous internal processes like the six-page narrative memo." },
         { name: "Sam Walton", blurb: "Matched his discount-retail vision with an obsessive focus on the logistics systems that made Walmart's model work at scale." },
         { name: "Howard Schultz", blurb: "Paired the \"third place\" concept for Starbucks with a highly systemized approach to store design and training." },
-        { name: "Ray Dalio", blurb: "Built Bridgewater around both a distinctive investment philosophy and an unusually explicit, rules-based operating system." }
+        { name: "Ray Dalio", blurb: "Built Bridgewater around both a distinctive investment philosophy and an unusually explicit, rules-based operating system." },
+        { name: "Larry Ellison", blurb: "Paired an early bet on relational databases with an aggressive, highly structured enterprise sales machine." },
+        { name: "Herb Kelleher", blurb: "Matched a disruptive low-cost airline concept with an unusually deliberate operational and cultural system." },
+        { name: "Michael Dell", blurb: "Paired a vision for build-to-order computers with the highly systemized direct-sales and supply chain model that made it work." },
+        { name: "Fred Smith (FedEx)", blurb: "Paired a sweeping vision for overnight delivery with the exacting logistical systems required to actually make it possible." },
+        { name: "Andrew Carnegie (industrial-consolidation vision)", blurb: "Paired sweeping ambition to dominate steel production with the systemized operations that made Carnegie Steel dominant." },
+        { name: "Elon Musk (Tesla/SpaceX systemization years)", blurb: "Paired sweeping vision with the deliberate manufacturing and launch-cadence systems built to scale it." }
       ],
       "Entertainment & Media": [
         { name: "Walt Disney (Disneyland and studio-system years, 1950s–60s)", blurb: "Was, by this point, translating sprawling ideas into an actual operating system for theme parks and studio production." },
         { name: "Shonda Rhimes", blurb: "Built both a distinctive creative voice and Shondaland's highly structured, repeatable production system for churning out hit shows." },
         { name: "Reed Hastings", blurb: "Paired Netflix's early bet on streaming with an unusually explicit internal \"Culture Deck\" laying out operating principles." },
-        { name: "Robert L. Johnson (BET founding years)", blurb: "Paired a clear vision for a Black-owned media network with the structured business build-out needed to get BET onto cable systems nationwide." }
+        { name: "Robert L. Johnson (BET founding years)", blurb: "Paired a clear vision for a Black-owned media network with the structured business build-out needed to get BET onto cable systems nationwide." },
+        { name: "George Lucas (Lucasfilm and ILM systemization years)", blurb: "Paired the original Star Wars vision with the deliberate technical and licensing infrastructure built to sustain it." },
+        { name: "Berry Gordy", blurb: "Paired a vision for a distinctly polished pop sound with the highly systemized \"hit factory\" production process at Motown." },
+        { name: "David Geffen", blurb: "Paired a sharp instinct for talent with a highly structured, deal-driven approach to building record and film businesses." },
+        { name: "Simon Cowell", blurb: "Paired a clear creative vision for talent-show formats with the highly systemized production process used to franchise them worldwide." },
+        { name: "Robert Iger (Pixar, Marvel, and Star Wars acquisition years)", blurb: "Paired big strategic bets with the disciplined integration processes used to fold them into Disney." },
+        { name: "Norman Lear", blurb: "Paired a bold creative vision for socially conscious sitcoms with the studio structure needed to produce several hit shows simultaneously." }
       ],
       "Sports": [
         { name: "Billie Jean King", blurb: "Paired her vision for women's professional tennis with the disciplined organizational work of actually founding the WTA tour." },
         { name: "David Stern", blurb: "Paired a vision for the NBA as a global entertainment brand with the systemized league operations that made that vision executable." },
         { name: "Phil Knight", blurb: "Built out Nike's performance-brand vision through a highly systemized global supply chain, largely run through others." },
-        { name: "Bernie Ecclestone", blurb: "Paired his vision for Formula 1 as a global media spectacle with a tightly controlled commercial and broadcasting structure." }
+        { name: "Bernie Ecclestone", blurb: "Paired his vision for Formula 1 as a global media spectacle with a tightly controlled commercial and broadcasting structure." },
+        { name: "Pete Rozelle", blurb: "Paired a vision for the NFL as a unified national television product with the structural changes that made it possible." },
+        { name: "Wayne Huizenga", blurb: "Paired sweeping ambition to build a Florida sports empire with the structured business systems to found and run three major-league franchises." },
+        { name: "Jerry Jones (business-structure side)", blurb: "Paired an ambitious vision for the Dallas Cowboys' brand with a highly structured, deliberately built business operation around the team." },
+        { name: "Kevin Plank (early Under Armour vision years)", blurb: "Paired a clear brand vision with the structured supply-chain and marketing systems built to scale it globally." },
+        { name: "Bill Walsh", blurb: "Paired an innovative offensive vision with the highly structured coaching-tree system he built to spread and sustain it." },
+        { name: "George Halas", blurb: "Paired an early vision for professional football's viability with the structural work of co-founding the NFL itself." }
       ],
       "Science, Invention & History": [
         { name: "John D. Rockefeller (Standard Oil consolidation years)", blurb: "Paired a sweeping vision for consolidating the oil industry with a rigorous, structured approach to costs and logistics, while staying removed from the drilling itself." },
         { name: "Thomas Jefferson (institutional design side)", blurb: "Paired sweeping ideas about self-governance with the detailed, structural work of designing institutions like the University of Virginia." },
         { name: "Herbert Hoover (engineering-organization career, pre-presidency)", blurb: "Built a reputation organizing large-scale, systemized humanitarian relief efforts before entering politics." },
-        { name: "Benjamin Franklin (institution-building side)", blurb: "Paired inventive curiosity with a genuine talent for building lasting civic institutions like libraries, fire departments, and universities." }
+        { name: "Benjamin Franklin (institution-building side)", blurb: "Paired inventive curiosity with a genuine talent for building lasting civic institutions like libraries, fire departments, and universities." },
+        { name: "Andrew Carnegie (philanthropic-systems years)", blurb: "Paired his industrial vision with the systemized philanthropic library-funding structure he built afterward." },
+        { name: "Isambard Kingdom Brunel", blurb: "Paired sweeping engineering vision with the disciplined project-management systems required to actually construct his bridges, tunnels, and ships." },
+        { name: "Vannevar Bush", blurb: "Paired a sweeping vision for organized scientific research with the structural systems built to sustain it after World War II." },
+        { name: "J. Robert Oppenheimer (organizational side)", blurb: "Paired scientific vision with the massive organizational structure needed to coordinate thousands of scientists toward one goal." },
+        { name: "Marie Curie (institution-building side)", blurb: "Paired her scientific vision with the research institute she built to sustain the work beyond her own lab bench." },
+        { name: "Alexander Hamilton (institutional-design side)", blurb: "Paired sweeping financial vision with the detailed structural work of designing early banking and treasury systems." }
       ],
       "Arts & Culture": [
         { name: "Frank Gehry (practice-management side)", blurb: "Pairs radically ambitious architectural vision with an unusually structured, technology-driven design process at his firm." },
         { name: "Diana Vreeland", blurb: "Paired sweeping creative vision for fashion magazines with the disciplined editorial systems that made Vogue and Harper's Bazaar run on schedule." },
         { name: "George Balanchine", blurb: "Paired an ambitious vision for American ballet with the systemized training structure of the school he built to sustain it." },
-        { name: "Miuccia Prada", blurb: "Pairs distinctive creative vision with the highly organized global retail and licensing structure built around the Prada brand." }
+        { name: "Miuccia Prada", blurb: "Pairs distinctive creative vision with the highly organized global retail and licensing structure built around the Prada brand." },
+        { name: "Christian Dior", blurb: "Paired a sweeping vision for post-war fashion with the highly structured atelier system built to produce it at scale." },
+        { name: "Ralph Lauren", blurb: "Paired a distinct lifestyle-brand vision with the highly organized licensing and retail structure built to spread it across categories." },
+        { name: "Arianna Huffington (Huffington Post founding-structure years)", blurb: "Paired a media vision with the structured editorial and technology systems built to scale it quickly." },
+        { name: "Frank Lloyd Wright (Taliesin Fellowship side)", blurb: "Paired visionary architecture with the structured apprenticeship system he built to train the next generation." },
+        { name: "Coco Chanel (business-structure side)", blurb: "Paired her reinvention of womenswear with the disciplined atelier and licensing structure she built to sustain the house." },
+        { name: "Renzo Piano (vision-and-practice side)", blurb: "Pairs ambitious architectural vision with a structured, technology-forward practice built to execute it consistently." }
       ]
     }
   },
@@ -1511,31 +1648,61 @@ const archetypes = [
         { name: "Elon Musk (current SpaceX/Tesla/X era)", blurb: "Known both for sweeping public claims about the future and for personally diving into engineering details during production crunches." },
         { name: "Thomas Edison", blurb: "Personally worked at the lab bench on many of his own inventions, generating ideas faster than his business partners could manage them." },
         { name: "Steve Jobs (NeXT and Pixar years, 1985–1996)", blurb: "Personally obsessed over NeXT's hardware design while chasing a new vision, with far less organizational infrastructure than he'd later have." },
-        { name: "James Dyson", blurb: "Has personally tested thousands of prototypes himself across decades, constantly reinventing his own products rather than settling into a fixed line." }
+        { name: "James Dyson", blurb: "Has personally tested thousands of prototypes himself across decades, constantly reinventing his own products rather than settling into a fixed line." },
+        { name: "Howard Hughes (aviation and engineering years)", blurb: "Personally obsessed over aircraft engineering details across a restless career spanning film, aviation, and manufacturing." },
+        { name: "Jack Dorsey", blurb: "Has personally coded and restlessly reinvented products across two very different companies without settling into one format." },
+        { name: "Richard Branson (hands-on stunt years)", blurb: "Personally piloted and tested many of his own ventures' riskier stunts himself, constantly moving to the next idea." },
+        { name: "Yvon Chouinard (early hands-on climbing-gear years)", blurb: "Personally forged his own climbing gear by hand for years while restlessly reinventing the company's mission and products." },
+        { name: "Vidal Sassoon (early hands-on styling years)", blurb: "Personally developed new haircutting techniques by hand while restlessly opening new locations and reinventing the brand's identity." },
+        { name: "Soichiro Honda", blurb: "Personally tinkered with engines by hand for decades while restlessly moving the company between motorcycles, cars, and other ventures." }
       ],
       "Entertainment & Media": [
         { name: "Anthony Bourdain (later \"Parts Unknown\" travel years)", blurb: "Personally shaped the look and voice of each episode himself while constantly reinventing the travel-food show format." },
         { name: "Prince", blurb: "Played most instruments on his own records personally and continually reinvented his sound, famously resistant to conventional label structure." },
         { name: "Quentin Tarantino", blurb: "Personally writes and edits his own films, reinventing genre and structure with nearly every release." },
-        { name: "Karl Lagerfeld", blurb: "Personally sketched collections for multiple fashion houses simultaneously for decades, reinventing his own aesthetic constantly." }
+        { name: "Karl Lagerfeld", blurb: "Personally sketched collections for multiple fashion houses simultaneously for decades, reinventing his own aesthetic constantly." },
+        { name: "Miles Davis", blurb: "Personally played and reinvented his own musical style repeatedly across jazz eras, restlessly abandoning approaches that were already successful." },
+        { name: "David Bowie (performance-craft side)", blurb: "Personally wrote and performed each reinvented persona himself, resistant to settling into one fixed musical identity." },
+        { name: "Madonna", blurb: "Personally reinvents her look, sound, and persona with nearly every album, staying hands-on with the creative direction each time." },
+        { name: "Lady Gaga", blurb: "Personally writes and produces much of her own material while constantly reinventing her artistic direction across eras." },
+        { name: "RuPaul", blurb: "Personally reinvented drag culture's mainstream visibility across decades while staying hands-on with the format of the show itself." },
+        { name: "Björk (production-craft side)", blurb: "Personally produces her own increasingly unconventional records, restlessly chasing new sonic ideas rather than a repeatable formula." }
       ],
       "Sports": [
         { name: "Dennis Rodman", blurb: "Personally reinvented his on-court role and public persona repeatedly, resistant to fitting into a single conventional structure." },
         { name: "Conor McGregor", blurb: "Personally trains across constantly shifting styles and weight classes, reinventing his public persona from fight to fight." },
         { name: "Bode Miller", blurb: "Was known for personally reworking his own skiing technique in unconventional ways, resisting standardized coaching structures." },
-        { name: "Ric Flair", blurb: "Personally reinvented his in-ring persona and style across an unusually long career rather than settling into one fixed act." }
+        { name: "Ric Flair", blurb: "Personally reinvented his in-ring persona and style across an unusually long career rather than settling into one fixed act." },
+        { name: "Terrell Owens", blurb: "Personally reinvented his public persona and training approach repeatedly across a long, often turbulent NFL career." },
+        { name: "Allen Iverson", blurb: "Personally played and carried himself in a way that constantly redefined what a point guard could look like, resistant to conventional structure." },
+        { name: "Diego Maradona", blurb: "Personally reinvented his playing style and public persona across a famously turbulent, unstructured career." },
+        { name: "Andre Agassi (mid-career reinvention years)", blurb: "Personally reworked his own game and public image dramatically partway through his career rather than staying consistent." },
+        { name: "Kyrie Irving", blurb: "Has personally reinvented his on-court game and public interests repeatedly, resistant to settling into one conventional career arc." },
+        { name: "Evel Knievel", blurb: "Personally performed increasingly reinvented, riskier stunts himself across his career rather than settling into a repeatable, safe act." }
       ],
       "Science, Invention & History": [
         { name: "Leonardo da Vinci (engineering and anatomy side)", blurb: "Personally dissected and sketched anatomy studies while restlessly moving between dozens of unfinished invention ideas." },
         { name: "Nikola Tesla (hands-on lab years)", blurb: "Personally built and rebuilt his own experimental apparatus constantly, chasing new demonstrations rather than commercializing existing ones." },
         { name: "Galileo Galilei", blurb: "Personally built and refined his own telescopes while restlessly pursuing new questions, often clashing with the institutions of his time." },
-        { name: "Hedy Lamarr", blurb: "Personally worked out early frequency-hopping technology in her spare time between acting roles, restlessly moving between two careers." }
+        { name: "Hedy Lamarr", blurb: "Personally worked out early frequency-hopping technology in her spare time between acting roles, restlessly moving between two careers." },
+        { name: "Benjamin Franklin (restless-invention side)", blurb: "Personally built and rebuilt his own experimental devices across a wide-ranging, restless career." },
+        { name: "Marie Curie (hands-on restless-research side)", blurb: "Personally conducted increasingly dangerous hands-on radioactivity experiments, restlessly pursuing the next discovery." },
+        { name: "Charles Darwin", blurb: "Personally, restlessly collected and re-examined specimens for decades, continually revising his own theory rather than settling early." },
+        { name: "Isaac Newton", blurb: "Personally conducted his own restless experiments across physics, optics, and alchemy, moving between fields rather than specializing in one." },
+        { name: "George Washington Carver (restless-experimentation side)", blurb: "Personally ran hundreds of restless hands-on agricultural experiments, constantly generating new uses for crops." },
+        { name: "Archimedes", blurb: "Personally worked out solutions to restless, wide-ranging problems through hands-on experimentation rather than one specialized focus." }
       ],
       "Arts & Culture": [
         { name: "Hayao Miyazaki", blurb: "Has personally hand-drawn thousands of animation frames himself, prone to reworking entire films close to release and announcing retirement repeatedly." },
         { name: "Coco Chanel", blurb: "Personally cut and pinned garments on models herself for decades while repeatedly reinventing womenswear against her own earlier work." },
         { name: "Bob Dylan", blurb: "Has reinvented his musical identity repeatedly across six decades while remaining personally hands-on with songwriting and performance." },
-        { name: "Pablo Picasso", blurb: "Personally worked across an unusually restless range of styles and mediums throughout his life, rarely settling into one signature approach." }
+        { name: "Pablo Picasso", blurb: "Personally worked across an unusually restless range of styles and mediums throughout his life, rarely settling into one signature approach." },
+        { name: "Salvador Dalí (medium-hopping side)", blurb: "Personally worked across painting, film, and jewelry restlessly, chasing the next provocative idea over consistent execution." },
+        { name: "Frida Kahlo (restless-symbolism side)", blurb: "Personally reworked her own image and symbolism restlessly across her body of work rather than settling into one visual formula." },
+        { name: "Grace Jones", blurb: "Personally reinvented her performance persona restlessly across music, film, and visual art without settling into one lane." },
+        { name: "Vivienne Westwood", blurb: "Personally hand-constructed early punk fashion pieces while restlessly reinventing her design direction across five decades." },
+        { name: "Rei Kawakubo", blurb: "Personally pushes her own design team toward restless reinvention each season, resistant to repeating a signature silhouette." },
+        { name: "Leonard Bernstein", blurb: "Personally composed, conducted, and taught restlessly across classical and popular music, refusing to settle into one identity." }
       ]
     }
   },
@@ -1564,31 +1731,61 @@ const archetypes = [
         { name: "Ray Kroc", blurb: "Franchised and systematized the McDonald brothers' burger stand concept, personally visiting locations to check procedures." },
         { name: "Colonel Harland Sanders", blurb: "Personally perfected his fried chicken recipe over years before methodically building a franchise system to replicate it." },
         { name: "Warren Buffett", blurb: "Has applied essentially the same disciplined, patient investing process for over sixty years, personally reading company filings himself." },
-        { name: "Ingvar Kamprad (IKEA)", blurb: "Personally kept costs disciplined and consistent for decades while running one of the most systemized retail operations in the world." }
+        { name: "Ingvar Kamprad (IKEA)", blurb: "Personally kept costs disciplined and consistent for decades while running one of the most systemized retail operations in the world." },
+        { name: "Sam Walton (operations-execution side)", blurb: "Personally visited stores to check on operational details for decades, running the same disciplined retail formula at massive scale." },
+        { name: "Estée Lauder (later-career consistency side)", blurb: "Personally maintained the same exacting product-quality standards across decades once the company's systems were built." },
+        { name: "Debbi Fields", blurb: "Personally kept the same cookie recipe and quality standard consistent across a large franchised system for decades." },
+        { name: "Herb Kelleher (operational-consistency side)", blurb: "Personally maintained the same low-cost, single-aircraft-type operating model at Southwest for decades without much reinvention." },
+        { name: "Akio Morita", blurb: "Personally emphasized rigorous manufacturing quality-control discipline that Sony maintained consistently for decades." },
+        { name: "Konosuke Matsushita", blurb: "Built and personally maintained a famously consistent, methodical management philosophy across decades of running Panasonic." }
       ],
       "Entertainment & Media": [
         { name: "Fred Rogers", blurb: "Personally wrote and performed the same core format of \"Mister Rogers' Neighborhood\" for decades with remarkably little change." },
         { name: "Anna Wintour", blurb: "Has run Vogue with an unusually consistent editorial process for over three decades, personally reviewing granular details of each issue." },
         { name: "Dick Wolf", blurb: "Has run the \"Law & Order\" franchise on the same disciplined production formula for over three decades." },
-        { name: "Martha Stewart", blurb: "Built a media empire on personally demonstrating domestic craft in exacting detail, paired with a highly systemized production schedule." }
+        { name: "Martha Stewart", blurb: "Built a media empire on personally demonstrating domestic craft in exacting detail, paired with a highly systemized production schedule." },
+        { name: "Alex Trebek", blurb: "Personally hosted \"Jeopardy!\" with the same exacting format and delivery for over three decades." },
+        { name: "Bob Barker", blurb: "Personally hosted \"The Price Is Right\" with essentially the same format for over three decades." },
+        { name: "Larry King", blurb: "Personally conducted interviews in the same consistent format on CNN for 25 years." },
+        { name: "Dick Clark", blurb: "Personally hosted \"American Bandstand\" and later \"Rockin' Eve\" with a remarkably consistent format across decades." },
+        { name: "Vin Scully", blurb: "Personally called baseball games in the same meticulous, consistent style for 67 years." },
+        { name: "Regis Philbin", blurb: "Personally hosted various consistent talk and game show formats across an unusually long broadcasting career." }
       ],
       "Sports": [
         { name: "Vince Lombardi", blurb: "Built his coaching legacy on relentless, repeatable drilling of fundamentals rather than flashy scheme innovation." },
         { name: "John Wooden", blurb: "Ran UCLA basketball on an almost identically structured practice routine for decades, personally involved in teaching fundamentals himself." },
         { name: "Mike Krzyzewski", blurb: "Built Duke basketball's long-running success on a highly consistent, personally taught system sustained across four decades." },
-        { name: "Phil Jackson (system-execution side)", blurb: "Personally coached the same disciplined triangle offense across multiple championship rosters for two decades." }
+        { name: "Phil Jackson (system-execution side)", blurb: "Personally coached the same disciplined triangle offense across multiple championship rosters for two decades." },
+        { name: "Tom Landry", blurb: "Personally ran the Dallas Cowboys on the same disciplined system, and even wore the same signature hat, for 29 consecutive seasons." },
+        { name: "Pat Riley (later executive-consistency years)", blurb: "Personally maintained an exacting, consistent standard of discipline across both his coaching and later front-office career." },
+        { name: "Nick Bollettieri", blurb: "Personally ran the same rigorous training system at his tennis academy for decades, producing generation after generation of top players." },
+        { name: "Anson Dorrance (program-consistency side)", blurb: "Personally coached North Carolina women's soccer with the same disciplined system across four decades." },
+        { name: "Scotty Bowman", blurb: "Personally coached with the same disciplined, adaptable system across an NHL-record number of championship-winning seasons." },
+        { name: "Bobby Bowden", blurb: "Personally ran Florida State football with a consistent program structure for over three decades." }
       ],
       "Science, Invention & History": [
         { name: "Julia Morgan", blurb: "Personally oversaw construction details on projects like Hearst Castle while running a highly organized, disciplined practice for decades." },
         { name: "Roy Disney", blurb: "Spent decades personally managing the Disney studio's finances and operations, keeping the business solvent enough for Walt's visions to get made." },
         { name: "Florence Nightingale (later institution-building years)", blurb: "Personally trained generations of nurses in the same disciplined system she'd already worked out by hand." },
-        { name: "Andrew Carnegie (later philanthropic-systems years)", blurb: "Personally ran a highly systemized program for funding libraries across the country using a consistent, repeatable formula." }
+        { name: "Andrew Carnegie (later philanthropic-systems years)", blurb: "Personally ran a highly systemized program for funding libraries across the country using a consistent, repeatable formula." },
+        { name: "Isambard Kingdom Brunel (engineering-execution side)", blurb: "Personally oversaw exacting engineering execution details on his large infrastructure projects using a consistent, disciplined process." },
+        { name: "George Westinghouse (later manufacturing-consistency years)", blurb: "Personally maintained rigorous manufacturing standards across his companies once the systems were established." },
+        { name: "Michael Faraday", blurb: "Personally maintained an unusually consistent, methodical experimental notebook practice across four decades in the same laboratory." },
+        { name: "Gregor Mendel", blurb: "Personally repeated the same meticulous pea-plant experiments over thousands of trials, valuing consistency over chasing new questions." },
+        { name: "Louis Pasteur (later institution-consistency years)", blurb: "Personally maintained the same rigorous experimental standards at the institute built to carry on his research." },
+        { name: "Grace Hopper (standards-setting years)", blurb: "Personally pushed for consistent, standardized programming practices across the computing industry for decades." }
       ],
       "Arts & Culture": [
         { name: "Bill Gates (Gates Foundation years, 2008 onward)", blurb: "Runs the foundation with a heavily systemized, metrics-driven approach while personally reading deeply into the technical details." },
         { name: "Renzo Piano (project-execution side)", blurb: "Personally oversees exacting construction details on his architectural projects using a highly consistent design process across decades." },
         { name: "Wolfgang Puck (later restaurant-group years)", blurb: "Personally maintains exacting standards across a large, systemized restaurant group built on his original hands-on cooking discipline." },
-        { name: "Itzhak Perlman", blurb: "Personally maintains an exacting violin practice discipline while running a highly structured music education program for young musicians." }
+        { name: "Itzhak Perlman", blurb: "Personally maintains an exacting violin practice discipline while running a highly structured music education program for young musicians." },
+        { name: "I.M. Pei (later-career consistency)", blurb: "Personally maintained a consistent, exacting design discipline across decades of major architectural commissions worldwide." },
+        { name: "Tadao Ando", blurb: "Personally maintains an exacting, minimalist design discipline that has stayed remarkably consistent across four decades of projects." },
+        { name: "Andrew Wyeth", blurb: "Personally painted the same rural Pennsylvania and Maine settings in a consistent realist style for over six decades." },
+        { name: "Yo-Yo Ma (teaching-consistency side)", blurb: "Personally maintains a consistent daily practice discipline while running structured educational programs for young musicians." },
+        { name: "Wynton Marsalis", blurb: "Personally maintains rigorous jazz-technique standards while running Jazz at Lincoln Center's consistent educational programming." },
+        { name: "Julia Child (later-career consistency side)", blurb: "Personally maintained the same exacting standard for classic French technique across decades of teaching after her show ended." }
       ]
     }
   },
@@ -1617,31 +1814,61 @@ const archetypes = [
         { name: "Oprah Winfrey (full career arc)", blurb: "Combined a strong instinct for what audiences need next with disciplined business operations and hands-on involvement in her own hosting craft." },
         { name: "Indra Nooyi", blurb: "Paired a long-term strategic vision at PepsiCo with structured operational execution and personal engagement in product details." },
         { name: "Sara Blakely", blurb: "Personally tested early Spanx prototypes on herself, paired with original consumer insight and a deliberately built, disciplined operating structure." },
-        { name: "Estée Lauder", blurb: "Personally tested cosmetic formulas by hand, had the visionary instinct to give away free samples, and built an organized global distribution system." }
+        { name: "Estée Lauder", blurb: "Personally tested cosmetic formulas by hand, had the visionary instinct to give away free samples, and built an organized global distribution system." },
+        { name: "Phil Knight (full career arc)", blurb: "Paired vision, disciplined operations, and hands-on product obsession across Nike's full history." },
+        { name: "Anita Roddick (The Body Shop)", blurb: "Paired a visionary ethical-business idea with hands-on product development and a disciplined retail operating system." },
+        { name: "Mary Kay Ash", blurb: "Paired a visionary direct-sales business model with both a disciplined operating structure and personal, hands-on product demonstration." },
+        { name: "Tony Fadell", blurb: "Paired visionary product ideas with hands-on engineering work and disciplined product-development processes." },
+        { name: "Whitney Wolfe Herd", blurb: "Paired a visionary rethink of dating-app dynamics with hands-on product decisions and a structured company build-out." },
+        { name: "Yvon Chouinard (full career, Patagonia)", blurb: "Paired an environmental vision with hands-on gear-making roots and, eventually, a deliberately structured company mission." }
       ],
       "Entertainment & Media": [
         { name: "Steve Jobs (return to Apple, 1997–2011)", blurb: "Paired his original visionary instincts with real operational discipline while staying personally, obsessively hands-on with product design." },
         { name: "Beyoncé", blurb: "Is personally involved in choreography and vocal production details, runs a highly structured business operation, and repeatedly reinvents her artistic direction." },
         { name: "Jerry Seinfeld", blurb: "Personally writes and refines his own material through an exacting, disciplined practice while having built a shrewd, structured business around his career." },
-        { name: "Rihanna", blurb: "Paired a distinct creative vision with the disciplined operational build-out of Fenty Beauty, while staying personally involved in product development." }
+        { name: "Rihanna", blurb: "Paired a distinct creative vision with the disciplined operational build-out of Fenty Beauty, while staying personally involved in product development." },
+        { name: "Taylor Swift", blurb: "Is personally involved in songwriting and creative direction, runs a highly structured business around her catalog and tours, and repeatedly reinvents her sound." },
+        { name: "Dolly Parton", blurb: "Personally writes her own songs, has built a highly organized business empire, and has sustained a distinct creative vision for decades." },
+        { name: "Ryan Reynolds (business-building side)", blurb: "Pairs personal, hands-on involvement in his creative projects with genuinely structured, successful business ventures." },
+        { name: "Reese Witherspoon (Hello Sunshine years)", blurb: "Paired a clear creative vision for women-led stories with a disciplined production company structure and personal involvement in projects." },
+        { name: "Jay-Z", blurb: "Personally writes and records his own music, built a highly structured business empire across several industries, and repeatedly reinvents direction." },
+        { name: "Lin-Manuel Miranda", blurb: "Personally writes and performs his own material, while also building structured, disciplined production processes for his larger projects." }
       ],
       "Sports": [
         { name: "Michael Jordan", blurb: "Maintained an obsessively disciplined personal training routine paired with real strategic vision in building the Jordan Brand." },
         { name: "Serena Williams (full career arc)", blurb: "Paired elite, personally maintained physical craft with a disciplined training and business regimen, plus visionary instincts in building Serena Ventures." },
         { name: "LeBron James", blurb: "Pairs an intensely disciplined personal training regimen with business ventures like SpringHill Company that reflect real strategic vision." },
-        { name: "Alex Morgan (playing and business-building years)", blurb: "Paired elite personal training discipline with visionary business moves in women's soccer investment and media." }
+        { name: "Alex Morgan (playing and business-building years)", blurb: "Paired elite personal training discipline with visionary business moves in women's soccer investment and media." },
+        { name: "Billie Jean King (full career arc)", blurb: "Paired elite personal tennis craft with both visionary activism and the disciplined organizational work of founding the WTA." },
+        { name: "Magic Johnson", blurb: "Paired elite on-court craft and discipline with genuine visionary and highly structured business investments after retiring." },
+        { name: "Venus Williams", blurb: "Pairs personally maintained elite tennis craft with visionary business ventures and a disciplined operating structure around both." },
+        { name: "David Beckham", blurb: "Paired elite personal athletic craft with visionary brand-building and the disciplined operational work of launching Inter Miami." },
+        { name: "Kevin Durant", blurb: "Pairs personally maintained elite training discipline with visionary investment and media ventures run through a structured operation." },
+        { name: "Simone Biles (business side)", blurb: "Pairs personally perfected gymnastics craft with a genuinely structured business and advocacy operation built around her name." }
       ],
       "Science, Invention & History": [
         { name: "Benjamin Franklin (full career arc)", blurb: "Paired restless invention with genuine institution-building and, by his own account, disciplined daily routines he tracked obsessively." },
         { name: "Marie Curie", blurb: "Paired visionary scientific ideas with the meticulous lab discipline required to isolate radioactive elements, and helped build the institutions to sustain the work." },
         { name: "Jack Welch", blurb: "Ran GE with a strong strategic vision alongside a famously rigorous management system, while staying personally involved in evaluating individual leaders." },
-        { name: "Katharine Graham (full career arc)", blurb: "Paired a steady operational hand with real strategic vision in repositioning the Washington Post through some of its most consequential years." }
+        { name: "Katharine Graham (full career arc)", blurb: "Paired a steady operational hand with real strategic vision in repositioning the Washington Post through some of its most consequential years." },
+        { name: "Leonardo da Vinci (full career arc)", blurb: "Paired restless invention and hands-on craft with, at points, genuine patronage-management discipline in his workshop." },
+        { name: "Thomas Edison (Menlo Park systemization years)", blurb: "Paired restless invention with the disciplined \"invention factory\" system he built at Menlo Park to industrialize the process." },
+        { name: "George Washington Carver (institution-building side)", blurb: "Paired restless hands-on experimentation with the disciplined agricultural-extension programs he built to spread his findings." },
+        { name: "Alexander Graham Bell", blurb: "Paired inventive vision with hands-on technical tinkering and, later, the disciplined organizational work of building the telephone company's early structure." },
+        { name: "Grace Hopper (full career arc)", blurb: "Paired visionary ideas about programming's future with hands-on coding work and disciplined standard-setting across the industry." },
+        { name: "John D. Rockefeller (full career arc)", blurb: "Paired sweeping industrial vision with disciplined operations and, later, a highly structured philanthropic giving system." }
       ],
       "Arts & Culture": [
         { name: "Ai Weiwei", blurb: "Pairs bold conceptual vision with meticulous, hands-on production and a highly organized studio operation." },
         { name: "Missy Elliott", blurb: "Pairs visionary, boundary-pushing musical concepts with personally hands-on production work and a disciplined approach to her catalog and brand." },
         { name: "Virgil Abloh (career overall)", blurb: "Paired visionary design ideas across fashion and streetwear with a highly organized multi-brand operating structure, staying personally involved in execution." },
-        { name: "Martha Graham", blurb: "Paired a visionary reinvention of modern dance with the disciplined, systemized training method and company structure she built to sustain it." }
+        { name: "Martha Graham", blurb: "Paired a visionary reinvention of modern dance with the disciplined, systemized training method and company structure she built to sustain it." },
+        { name: "Pablo Picasso (full career arc)", blurb: "Paired restless reinvention and hands-on craft with an unusually prolific, disciplined daily studio practice." },
+        { name: "Frank Lloyd Wright (full career arc)", blurb: "Paired visionary architecture with hands-on design work and the structured apprenticeship system he built to sustain it." },
+        { name: "Coco Chanel (full career arc)", blurb: "Paired restless reinvention and hands-on garment construction with the disciplined atelier and licensing structure she built." },
+        { name: "Georgia O'Keeffe (estate-management side)", blurb: "Paired a hands-on painting practice with, later in life, a surprisingly disciplined and deliberate management of her own legacy." },
+        { name: "Andy Warhol (Factory-system side)", blurb: "Paired restless idea-generation with the surprisingly structured, assembly-line \"Factory\" system he built to produce his art at scale." },
+        { name: "Prince (Paisley Park side)", blurb: "Paired restless reinvention and hands-on musicianship with the disciplined, self-built Paisley Park studio system he used to control his own output." }
       ]
     }
   }
@@ -1768,9 +1995,14 @@ function renderDirectory(idx) {
     </div>
   `;
 
-  Object.keys(a.directory).forEach(cat => {
+  Object.keys(a.directory).forEach((cat, catIdx) => {
+    const people = a.directory[cat];
+    const visible = people.slice(0, 5);
+    const extra = people.slice(5);
+    const expandId = `dir-extra-${idx}-${catIdx}`;
+
     html += `<div class="directory-category-label">${cat}</div><div class="directory-grid">`;
-    a.directory[cat].forEach(p => {
+    visible.forEach(p => {
       html += `
         <div class="directory-person">
           <div class="person-name">${p.name}</div>
@@ -1779,9 +2011,29 @@ function renderDirectory(idx) {
       `;
     });
     html += `</div>`;
+
+    if (extra.length) {
+      html += `<div class="directory-grid extra" id="${expandId}">`;
+      extra.forEach(p => {
+        html += `
+          <div class="directory-person">
+            <div class="person-name">${p.name}</div>
+            <div class="person-blurb">${p.blurb}</div>
+          </div>
+        `;
+      });
+      html += `</div>`;
+      html += `<button class="directory-expand-btn" onclick="toggleDirectoryExtra('${expandId}', this)">Show ${extra.length} more &darr;</button>`;
+    }
   });
 
   content.innerHTML = html;
+}
+
+function toggleDirectoryExtra(id, btn) {
+  const el = document.getElementById(id);
+  const isOpen = el.classList.toggle('open');
+  btn.textContent = isOpen ? 'Show less \u2191' : `Show ${el.children.length} more \u2193`;
 }
 
 renderArchetypes();
