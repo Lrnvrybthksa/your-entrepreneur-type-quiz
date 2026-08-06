@@ -676,6 +676,110 @@
   }
   .archetype-watch b { color: var(--text); }
 
+  /* ---------- ARCHETYPE INFO PAGE ---------- */
+  .info-header { text-align: center; margin-bottom: 8px; }
+  .info-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 4.5vw, 36px);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .info-section { margin-top: 34px; }
+  .info-section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .info-overview p {
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: var(--text);
+    opacity: 0.92;
+    margin-bottom: 14px;
+  }
+  .info-overview p:last-child { margin-bottom: 0; }
+  .info-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .info-list li {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 14px 11px 30px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--text);
+    opacity: 0.92;
+    position: relative;
+  }
+  .info-list li::before {
+    content: '\2014';
+    position: absolute;
+    left: 12px;
+    color: var(--muted);
+  }
+  .info-prescription {
+    padding: 20px 22px;
+    border-radius: 12px;
+    background: var(--card);
+    border-left: 3px solid var(--muted);
+  }
+  .info-prescription ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  .info-prescription li {
+    font-size: 13.5px;
+    line-height: 1.65;
+    padding-left: 20px;
+    position: relative;
+  }
+  .info-prescription li::before {
+    content: '\2192';
+    position: absolute;
+    left: 0;
+  }
+  .info-people-toggle {
+    margin-top: 8px;
+    background: none;
+    border: 1px dashed var(--border);
+    color: var(--muted);
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .info-people-toggle:hover { color: var(--text); border-color: var(--muted); }
+  .info-directory-link {
+    display: block;
+    text-align: center;
+    margin-top: 16px;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .info-directory-link:hover { border-color: var(--muted); background: rgba(255,255,255,0.04); }
+
   /* ---------- PEOPLE DIRECTORY ---------- */
   .archetype-pills {
     display: flex;
@@ -970,12 +1074,16 @@
         <div class="lib-header">
           <div class="eyebrow">The E-Myth Revisited &middot; Field Guide</div>
           <div class="title" style="font-size: clamp(30px, 5vw, 42px);">The Seven <em>Archetypes</em></div>
-          <div class="subtitle">Every result the quiz can produce, based on where your Visionary, Manager, and Technician scores land relative to each other.</div>
+          <div class="subtitle">Every result the quiz can produce, based on where your Visionary, Manager, and Technician scores land relative to each other. Tap an archetype to see its full profile.</div>
           <div class="lib-count">7 possible outcomes</div>
-          <div class="lib-disclaimer">The "real people" notes below are informal, for-fun associations based on public reputation — not diagnoses of anyone's actual personality. Several people show up under more than one archetype at different life stages, since nobody stays locked into one pattern forever.</div>
+          <div class="lib-disclaimer">The "real people" notes are informal, for-fun associations based on public reputation — not diagnoses of anyone's actual personality. Several people show up under more than one archetype at different life stages, since nobody stays locked into one pattern forever.</div>
         </div>
 
-        <div id="archetype-list"></div>
+        <div class="archetype-pills" id="archetype-info-pills"></div>
+
+        <div id="archetype-info-content">
+          <div class="directory-placeholder">Tap an archetype above to see its full profile.</div>
+        </div>
       </div>
 
       <!-- ===================== PEOPLE DIRECTORY VIEW ===================== -->
@@ -1299,6 +1407,34 @@ const archetypes = [
     pattern: [["Visionary", "high", "v"], ["Manager", "low", "m"], ["Technician", "low", "t"]],
     body: "Every day starts with a better idea than the one from yesterday. This is Gerber's Entrepreneurial Seizure in its purest form: someone with real vision acts on it before anything exists to catch what the vision produces. There's no shortage of direction here, and the energy is genuinely contagious — people want to be near it. The business, though, tends to become an extension of the restlessness rather than a structure that can hold still long enough to work.",
     watch: "<b>Watch for:</b> a trail of half-finished projects, each abandoned the moment a newer, more interesting one shows up.",
+    overview: [
+      "Every day starts with a better idea than the one from yesterday. This is Gerber's Entrepreneurial Seizure in its purest form: someone with real vision acts on it before anything exists to catch what the vision produces. There's no shortage of direction here, and the energy is genuinely contagious — people want to be near it.",
+      "The trouble isn't the ideas — Gerber is explicit that vision is the entrepreneurial engine every business needs somewhere in the room. The trouble is when vision is the only engine running. Because Manager and Technician are both quiet in this profile, nothing exists to slow an idea down long enough to test it, document it, or finish it. The business becomes an extension of the person's restlessness: exciting to work at, exhausting to build a career inside, and nearly impossible to hand off, because nothing was ever written down in the first place."
+    ],
+    strengths: [
+      "Generates genuinely new direction without being asked",
+      "Comfortable with ambiguity and long time horizons that unsettle most people",
+      "Contagious energy that recruits people, capital, and attention",
+      "Willing to abandon a sunk cost the moment something better appears"
+    ],
+    blindSpots: [
+      "Ideas rarely get finished before the next one arrives",
+      "No natural instinct to document, measure, or repeat what worked",
+      "Delegation tends to mean \"here's the vision, figure out the rest\"",
+      "Can mistake motion — starting things — for progress, which is finishing them"
+    ],
+    showsUpAs: [
+      "A calendar full of \"let's explore\" meetings and few \"let's ship\" deadlines",
+      "Enthusiastic public commitments made before anyone checks feasibility",
+      "A pattern of pivoting right around the point a project needs boring, repetitive execution",
+      "Frustration with people who ask \"but how, exactly?\" too early in a conversation"
+    ],
+    prescription: [
+      "Hire or partner with a genuine Manager-type before the business needs one, not after it's already chaotic",
+      "Attach one measurable outcome to every new idea before starting it — not to kill the excitement, just to catch it",
+      "Build one lightweight, boring habit (a weekly written recap, a single running doc) as the very first \"system\"",
+      "Practice finishing publicly on a small scale before scaling the next big idea"
+    ],
     people: [
       { name: "Walt Disney (early Laugh-O-Gram / Disney Brothers years)", blurb: "Before his brother Roy built any financial structure around him, Walt was already sketching feature-length ideas nobody thought were possible yet. He filed for bankruptcy once before Mickey Mouse ever showed up, a fairly on-brand start for a pure Visionary." },
       { name: "Richard Branson", blurb: "Branson has launched Virgin-branded companies into airlines, music, health care, and space, often with limited operational experience in any of them going in. His pattern across five decades has been the same: spot a \"someone should fix this\" moment and jump, structure to be figured out later." },
@@ -1382,6 +1518,34 @@ const archetypes = [
     pattern: [["Manager", "high", "m"], ["Visionary", "low", "v"], ["Technician", "low", "t"]],
     body: "Order is the whole game. Where a Pure Dreamer sees possibility, an Administrator sees a system that either works correctly or doesn't yet. This is genuinely rare and genuinely valuable — most businesses die from too little of this, not too much. But Gerber's caution is sharp here: a Manager without a Visionary nearby tends to defend whatever already exists rather than ask whether it should exist at all.",
     watch: "<b>Watch for:</b> comfort with a status quo long after it's stopped being the best available option.",
+    overview: [
+      "Order is the whole game. Where a Pure Dreamer sees possibility, an Administrator sees a system that either works correctly or doesn't yet. This is genuinely rare and genuinely valuable — most businesses die from too little of this, not too much.",
+      "Gerber's caution here is quieter than the warning he gives Pure Dreamers, but just as real. A Manager without a Visionary nearby doesn't lack ideas because the world stopped changing — it lacks ideas because defending what already works becomes more comfortable than questioning it. The system becomes the point instead of the outcome it was built to produce. Left unchecked, this can turn into an organization that runs its processes beautifully long after the market it was built for has moved on."
+    ],
+    strengths: [
+      "Turns loose ideas into things that run the same way twice",
+      "Notices small problems before they become expensive ones",
+      "Creates the predictability that lets other people do their best work",
+      "Builds trust through consistency, which compounds over time"
+    ],
+    blindSpots: [
+      "Comfort with \"how we've always done it\" can outlast its usefulness",
+      "May resist a genuinely better idea simply because it's unproven",
+      "Can over-invest in process for problems that don't need one yet",
+      "Risk of managing a shrinking or outdated business extremely well"
+    ],
+    showsUpAs: [
+      "Meetings that start with \"let's check the numbers\" before \"let's check the market\"",
+      "A strong instinct to write the process down before anyone's asked",
+      "Visible discomfort when plans change mid-execution, even for good reason",
+      "Being the person everyone trusts to keep something running, but rarely the one who suggests replacing it"
+    ],
+    prescription: [
+      "Deliberately schedule time to question a working system, not just maintain it",
+      "Partner with or actively listen to a Visionary voice, even when their ideas feel premature",
+      "Set a recurring \"is this still the best way?\" review, not to change things constantly but to keep the option open",
+      "Practice tolerating short-term disorder in service of testing a new approach"
+    ],
     people: [
       { name: "Tim Cook", blurb: "Cook joined Apple to fix its supply chain and became CEO known less for new product vision than for operational precision, inventory turns, and forecasting discipline. Under his leadership Apple's operations became a case study taught in business schools for exactly this reason." },
       { name: "Sheryl Sandberg", blurb: "As Facebook's longtime COO, Sandberg was widely credited with building the ad business's operational machinery that turned a fast-growing product into a disciplined revenue engine. Her book \"Lean In\" leans heavily on process, planning, and structured decision-making as career tools." },
@@ -1465,6 +1629,34 @@ const archetypes = [
     pattern: [["Technician", "high", "t"], ["Visionary", "low", "v"], ["Manager", "low", "m"]],
     body: "This is the archetype Gerber built the whole book's central warning around: the Fatal Assumption. Technical skill in the work gets quietly mistaken for skill at running a business built around that work. Craftsmen make genuinely excellent things and take real pride in doing so personally. The trouble is that the business becomes a job they work IN, forever, rather than something they own and can eventually step back from.",
     watch: "<b>Watch for:</b> \"if you want it done right, do it yourself\" as a permanent operating philosophy, not an occasional truth.",
+    overview: [
+      "This is the archetype Gerber built the whole book's central warning around: the Fatal Assumption. Technical skill in the work gets quietly mistaken for skill at running a business built around that work. Craftsmen make genuinely excellent things and take real pride in doing so personally.",
+      "The Fatal Assumption is subtle because it's rooted in something true: the Craftsman really is good at the work. That's exactly why it's so easy to conclude that being good at the work is the same thing as being good at building an enterprise around it. Gerber's point is that these are two entirely different skill sets, and a business run entirely on personal technical excellence has a structural ceiling — it can only ever be as large as the number of hours the Craftsman personally has in a day. The business becomes a very well-made job, not a company."
+    ],
+    strengths: [
+      "Produces work of a quality that's hard to fake or shortcut",
+      "Earns trust through consistent, personal craftsmanship",
+      "Notices flaws and details that less hands-on people miss entirely",
+      "Deeply satisfying, meaningful relationship to the actual work"
+    ],
+    blindSpots: [
+      "Struggles to trust that anyone else can do it \"right\"",
+      "Growth is capped by personal hours in the day",
+      "Delegation feels like a quality risk rather than a leverage opportunity",
+      "Rarely steps back far enough to see the business as a whole system"
+    ],
+    showsUpAs: [
+      "Redoing someone else's work rather than teaching them to do it differently",
+      "Difficulty pricing personal time appropriately, since the craft itself is the reward",
+      "A business that quietly can't function when the Craftsman goes on vacation",
+      "Resistance to any conversation that starts with \"let's scale this\""
+    ],
+    prescription: [
+      "Document the craft as a repeatable process before trying to hand any of it off",
+      "Practice delegating the smallest, lowest-risk piece of the work first, on purpose",
+      "Separate \"doing the work\" from \"owning the business\" as two distinct roles, even if you're currently playing both",
+      "Build in scheduled time away from the tools to think about the business rather than in it"
+    ],
     people: [
       { name: "Bob Ross", blurb: "Ross spent his television career doing exactly one thing on camera: painting, personally, in real time, with almost no business or organizational ambition attached to the show itself. The company built around his name and methods was largely run by others after his death." },
       { name: "Julia Child", blurb: "Child's entire public identity was built on personally demonstrating technique in the kitchen, insisting viewers could master French cooking themselves through repetition and craft. She showed comparatively little interest in scaling herself into a media or restaurant empire the way some contemporaries did." },
@@ -1548,6 +1740,34 @@ const archetypes = [
     pattern: [["Visionary", "high", "v"], ["Manager", "high", "m"], ["Technician", "low", "t"]],
     body: "Strong at imagining what could exist and strong at designing how it would run — but light on the pull to actually make anything with their own hands. Architects produce beautiful blueprints, real org charts, real five-year plans. Gerber's model suggests the structure only becomes a business once a technician instinct enters the picture, whether that's grown internally or brought in as a hire.",
     watch: "<b>Watch for:</b> elaborate systems built for a product or service that never quite gets produced.",
+    overview: [
+      "Strong at imagining what could exist and strong at designing how it would run — but light on the pull to actually make anything with their own hands. Architects produce beautiful blueprints, real org charts, real five-year plans.",
+      "Gerber's model treats Technician as the personality that actually turns a plan into a finished, tangible thing — and an Architect, by definition, is quieter there. The risk isn't a lack of ambition or a lack of structure; both are already present in abundance. The risk is a gap between the plan and the product: a genuinely well-designed system waiting for someone, anyone, to actually build what it was designed to hold. Left too long, an Architect can end up with an impressive org chart for a business that doesn't yet exist."
+    ],
+    strengths: [
+      "Designs structures that can actually support a big idea at scale",
+      "Builds real plans instead of vague ambition",
+      "Comfortable thinking simultaneously about vision and operations",
+      "Naturally attracts people who want to build inside a well-designed system"
+    ],
+    blindSpots: [
+      "Can mistake a good plan for progress that's already been made",
+      "May under-invest in the hands-on execution phase",
+      "Risk of endlessly refining the design instead of shipping a first version",
+      "Can be disconnected from the practical, on-the-ground reality of the work"
+    ],
+    showsUpAs: [
+      "Polished decks and roadmaps for products that haven't shipped yet",
+      "A strong preference for planning meetings over building sessions",
+      "Frustration when execution reveals the plan needed real-world adjustment",
+      "Delegating \"the doing\" broadly without staying close enough to unblock it"
+    ],
+    prescription: [
+      "Build or hire a genuine Technician instinct into the team early, not as an afterthought",
+      "Set a hard rule: no new plan gets designed until the last one has shipped something real",
+      "Spend scheduled time doing a small piece of the actual work personally, to stay grounded in it",
+      "Treat a rough, working first version as more valuable than a polished, unbuilt one"
+    ],
     people: [
       { name: "Jeff Bezos", blurb: "Bezos built Amazon on both a sweeping \"everything store\" vision and famously rigorous internal processes, like the six-page narrative memos that replaced slide presentations. He's rarely been the one personally packing boxes or writing code, staying instead in the space between big idea and structured execution." },
       { name: "Sam Walton", blurb: "Walton's vision for discount retail in small-town America was matched by an obsessive focus on the logistics and distribution systems that made Walmart's model work at scale. He's remembered far more for the systems he built around the idea than for any hands-on retail craft himself." },
@@ -1631,6 +1851,34 @@ const archetypes = [
     pattern: [["Visionary", "high", "v"], ["Technician", "high", "t"], ["Manager", "low", "m"]],
     body: "Constantly making things, constantly reinventing them. There's real output here, and real ideas behind the output — this pairing looks the most obviously \"productive\" of the seven from the outside. But Gerber's model treats Manager as the stage that locks a good result into a repeatable one, and without it, nothing compounds. Every project starts over from first principles, including the ones that already worked.",
     watch: "<b>Watch for:</b> reinventing a process you've already solved, simply because it was never written down the first time.",
+    overview: [
+      "Constantly making things, constantly reinventing them. There's real output here, and real ideas behind the output — this pairing looks the most obviously \"productive\" of the seven from the outside.",
+      "But Gerber's model treats Manager as the stage that locks a good result into a repeatable one, and this is exactly the personality missing it. The output is real, but none of it compounds, because nothing gets written down, systemized, or repeated on purpose. Every new project effectively starts over from zero, including the ones that already worked — meaning a huge amount of genuine talent and effort gets spent solving the same problems more than once."
+    ],
+    strengths: [
+      "Genuinely prolific — ideas and execution both happen, fast",
+      "Comfortable doing the actual work personally rather than just directing it",
+      "High tolerance for reinvention and change",
+      "Rarely gets stuck defending an outdated approach"
+    ],
+    blindSpots: [
+      "Nothing that works gets turned into something repeatable",
+      "Constant reinvention can look like restlessness rather than progress from the outside",
+      "Hard to build a team around, since the \"system\" changes before anyone can learn it",
+      "Burns real effort re-solving problems that were already solved once"
+    ],
+    showsUpAs: [
+      "A body of impressive work with no consistent process behind any of it",
+      "Reluctance to write down \"how I did that\" because the next version will be different anyway",
+      "Team members who struggle to predict what's coming next",
+      "A pattern of rebuilding tools or workflows that already existed and worked fine"
+    ],
+    prescription: [
+      "Pick one thing that worked and deliberately turn it into a documented, repeatable process before moving to the next idea",
+      "Separate \"the next creative idea\" from \"the next operational habit\" — pursue both, but track them differently",
+      "Bring in or grow a Manager instinct specifically to capture what's already been proven",
+      "Resist the urge to reinvent something that's already working just because it's gotten familiar"
+    ],
     people: [
       { name: "Elon Musk (current SpaceX/Tesla/X era)", blurb: "Present-day Musk is known both for sweeping public claims about the future and for reportedly sleeping on factory floors during production crunches, personally diving into engineering details. He's also been widely described as resistant to conventional management layers and process, preferring direct, fast, often chaotic intervention." },
       { name: "Steve Jobs (NeXT and Pixar years, 1985–1996)", blurb: "After leaving Apple, Jobs personally obsessed over NeXT's hardware design down to the smallest detail while chasing a new vision for computing, with far less organizational infrastructure supporting him than he'd later have back at Apple. This middle-career Jobs looks notably different from either the chaotic founder or the more integrated executive he'd later become." },
@@ -1714,6 +1962,34 @@ const archetypes = [
     pattern: [["Manager", "high", "m"], ["Technician", "high", "t"], ["Visionary", "low", "v"]],
     body: "Organized and hands-on at the same time — things get done, and they get done well, on schedule, by the person who cares most about doing them right. This is a genuinely rare and stable combination. Gerber's caution is quieter than the others: without much Visionary pull, this pairing tends to run the same operation indefinitely, competently, even well past the point where the world around it has moved on.",
     watch: "<b>Watch for:</b> \"we've always done it this way\" said with total confidence, and total accuracy.",
+    overview: [
+      "Organized and hands-on at the same time — things get done, and they get done well, on schedule, by the person who cares most about doing them right. This is a genuinely rare and stable combination.",
+      "Gerber's caution here is the quietest of the seven, because on paper this looks like the model business owner: disciplined, competent, personally invested in quality. The catch is Visionary's absence. Without much pull toward reinvention, this pattern tends to run the same operation indefinitely — and it can do so extremely well, right up until the market, the technology, or the customer's expectations shift underneath it. Reliability becomes a liability exactly when the thing being reliably delivered stops being what anyone wants."
+    ],
+    strengths: [
+      "Genuinely dependable — commitments made are commitments kept",
+      "High personal quality bar paired with real operational discipline",
+      "Builds trust through consistency across both execution and process",
+      "Rarely creates chaos through overreach or unproven bets"
+    ],
+    blindSpots: [
+      "Can run an outdated model with total competence",
+      "Slow to notice or act on signals that the market has shifted",
+      "May dismiss new ideas as unnecessary risk rather than necessary evolution",
+      "Comfort with \"we do this well\" can crowd out \"should we still be doing this?\""
+    ],
+    showsUpAs: [
+      "Extremely high execution quality on offerings that haven't meaningfully changed in years",
+      "Skepticism toward new initiatives framed as \"why fix what isn't broken\"",
+      "Being the last to adopt an approach the rest of the industry has already moved to",
+      "Pride in consistency that occasionally shades into resistance to change"
+    ],
+    prescription: [
+      "Deliberately schedule time to ask \"would we still choose to do this if we were starting today?\"",
+      "Bring in a Visionary voice specifically to challenge the current approach, not just to admire it",
+      "Treat one small, low-risk experiment per quarter as a required habit, not an occasional indulgence",
+      "Watch competitors and customer behavior specifically for signals of change, not just satisfaction"
+    ],
     people: [
       { name: "Ray Kroc", blurb: "Kroc didn't invent the McDonald brothers' burger stand concept; he franchised and systematized it, personally visiting locations to check fry temperatures and counter procedures while building the operational playbook that made it repeatable nationwide. Gerber's own book uses Kroc's McDonald's as its central example of turning craft into a working system." },
       { name: "Roy Disney", blurb: "While his brother Walt supplied the big ideas, Roy Disney spent decades personally managing the studio's finances and operations, keeping the business solvent enough for Walt's visions to get made. Company histories consistently credit Roy's steady operational discipline as the reason the Disney empire didn't collapse under its own ambition." },
@@ -1797,6 +2073,34 @@ const archetypes = [
     pattern: [["Visionary", "mid", "v"], ["Manager", "mid", "m"], ["Technician", "mid", "t"]],
     body: "This is the shape Gerber holds up as the actual goal of the book — not because each personality is individually weaker here, but because none of the three is drowning out the other two. In practice this looks like someone who can dream, then plan, then execute, and knows which hat they're wearing at any given moment. It's the rarest pattern to land on naturally and, by Gerber's own account, the hardest to sustain once real pressure hits.",
     watch: "<b>Watch for:</b> balance quietly tipping toward whichever personality you reach for first under stress.",
+    overview: [
+      "This is the shape Gerber holds up as the actual goal of the book — not because each personality is individually weaker here, but because none of the three is drowning out the other two.",
+      "In practice, this looks like someone who can genuinely dream, then plan, then execute, and who knows which hat they're wearing at any given moment — not someone who's permanently balanced without effort. Gerber is explicit that this state is the hardest of the seven to sustain, not the easiest to reach. Balance under normal conditions is one thing; the real test is which personality takes over first the moment real pressure hits, because that's usually where the tilt shows up even in an otherwise well-integrated person."
+    ],
+    strengths: [
+      "Can genuinely operate in all three modes depending on what a situation calls for",
+      "Less prone to the specific blind spots that come from one personality dominating",
+      "Able to both generate ideas and see them through to a repeatable result",
+      "Tends to build teams and businesses that are resilient across different kinds of challenges"
+    ],
+    blindSpots: [
+      "Balance can look like a lack of a strong identity or clear default",
+      "Under real pressure, one personality usually still takes the wheel first",
+      "Can be harder to communicate a single, simple \"this is who I am\" narrative to others",
+      "Risk of assuming the balance is permanent rather than something that needs active maintenance"
+    ],
+    showsUpAs: [
+      "Comfortably switching between big-picture conversations, planning sessions, and hands-on work in the same week",
+      "Being the person a team turns to for a range of different kinds of decisions",
+      "A track record of both starting things and actually finishing them",
+      "Occasional uncertainty about \"which mode should I be in right now\" precisely because all three are available"
+    ],
+    prescription: [
+      "Notice which personality you default to first under real stress — that's the one worth watching most closely",
+      "Keep deliberately rotating attention across all three modes rather than assuming balance will hold on its own",
+      "Use the other two personalities as a check on whichever one is currently making a decision",
+      "Treat this state as something to actively maintain, not a finish line already reached"
+    ],
     people: [
       { name: "Oprah Winfrey", blurb: "Winfrey has combined a strong instinct for what audiences need next (launching OWN, Weight Watchers investments, her book club) with disciplined business operations at Harpo and hands-on involvement in her own interviewing and hosting craft. Biographers frequently point to this three-way balance as central to her longevity compared to peers who leaned harder into just one mode." },
       { name: "Steve Jobs (return to Apple, 1997–2011)", blurb: "The Jobs who returned to Apple paired his original visionary instincts with real operational discipline, largely by bringing in Tim Cook to run supply chain, while staying personally, obsessively hands-on with product design reviews himself. This later-career version looks structurally different from either the chaotic founder or the restless NeXT-era Jobs in between." },
@@ -1874,40 +2178,83 @@ const archetypes = [
   }
 ];
 
-function renderArchetypes() {
-  const container = document.getElementById('archetype-list');
-  const catColorVar = { v: 'var(--accent-v)', m: 'var(--accent-m)', t: 'var(--accent-t)' };
+function renderArchetypeInfoPills() {
+  const container = document.getElementById('archetype-info-pills');
+  container.innerHTML = '';
   archetypes.forEach((a, i) => {
-    const card = document.createElement('div');
-    card.className = 'archetype-card';
-
-    const chips = a.pattern.map(([label, level, cat]) => {
-      const color = catColorVar[cat];
-      return `<span class="pattern-chip" style="color:${color}; border-color:${color};">${label} &middot; ${level}</span>`;
-    }).join('');
-
-    const peopleId = 'people-' + i;
-    const peopleRows = a.people.map(p => `
-      <div class="person-row">
-        <div class="person-name">${p.name}</div>
-        <div class="person-blurb">${p.blurb}</div>
-      </div>
-    `).join('');
-
-    card.innerHTML = `
-      <div class="archetype-top">
-        <div class="archetype-name">${a.name}</div>
-        <div class="archetype-number">${String(i + 1).padStart(2, '0')} / 07</div>
-      </div>
-      <div class="archetype-tagline">${a.tagline}</div>
-      <div class="archetype-pattern">${chips}</div>
-      <div class="archetype-body">${a.body}</div>
-      <div class="archetype-watch">${a.watch}</div>
-      <button class="people-toggle" onclick="togglePeople('${peopleId}')">Real people often characterized this way &darr;</button>
-      <div class="people-list" id="${peopleId}">${peopleRows}</div>
-    `;
-    container.appendChild(card);
+    const btn = document.createElement('button');
+    btn.className = 'archetype-pill';
+    btn.textContent = a.name;
+    btn.onclick = () => renderArchetypeInfo(i);
+    container.appendChild(btn);
   });
+}
+
+function renderArchetypeInfo(idx) {
+  const a = archetypes[idx];
+  document.querySelectorAll('#archetype-info-pills .archetype-pill').forEach((el, i) => el.classList.toggle('active', i === idx));
+
+  const catColorVar = { v: 'var(--accent-v)', m: 'var(--accent-m)', t: 'var(--accent-t)' };
+  const chips = a.pattern.map(([label, level, cat]) => {
+    const color = catColorVar[cat];
+    return `<span class="pattern-chip" style="color:${color}; border-color:${color};">${label} &middot; ${level}</span>`;
+  }).join('');
+
+  const overviewHtml = a.overview.map(p => `<p>${p}</p>`).join('');
+  const strengthsHtml = a.strengths.map(s => `<li>${s}</li>`).join('');
+  const blindSpotsHtml = a.blindSpots.map(s => `<li>${s}</li>`).join('');
+  const showsUpHtml = a.showsUpAs.map(s => `<li>${s}</li>`).join('');
+  const prescriptionHtml = a.prescription.map(s => `<li>${s}</li>`).join('');
+
+  const peopleId = 'info-people-' + idx;
+  const peopleRows = a.people.map(p => `
+    <div class="person-row">
+      <div class="person-name">${p.name}</div>
+      <div class="person-blurb">${p.blurb}</div>
+    </div>
+  `).join('');
+
+  const content = document.getElementById('archetype-info-content');
+  content.innerHTML = `
+    <div class="info-header">
+      <div class="info-name">${a.name}</div>
+      <div class="archetype-tagline">${a.tagline}</div>
+      <div class="archetype-pattern" style="justify-content:center;">${chips}</div>
+    </div>
+
+    <div class="info-section info-overview">
+      <div class="info-section-label">Overview</div>
+      ${overviewHtml}
+    </div>
+
+    <div class="info-section">
+      <div class="info-section-label">Strengths</div>
+      <ul class="info-list">${strengthsHtml}</ul>
+    </div>
+
+    <div class="info-section">
+      <div class="info-section-label">Blind Spots</div>
+      <ul class="info-list">${blindSpotsHtml}</ul>
+    </div>
+
+    <div class="info-section">
+      <div class="info-section-label">How This Shows Up</div>
+      <ul class="info-list">${showsUpHtml}</ul>
+    </div>
+
+    <div class="info-section">
+      <div class="info-section-label">Gerber's Prescription</div>
+      <div class="info-prescription"><ul>${prescriptionHtml}</ul></div>
+    </div>
+
+    <div class="info-section">
+      <div class="info-section-label">Real People</div>
+      <button class="info-people-toggle" onclick="togglePeople('${peopleId}')">Real people often characterized this way &darr;</button>
+      <div class="people-list" id="${peopleId}">${peopleRows}</div>
+      <button class="info-directory-link" onclick="showView('directory'); renderDirectory(${idx});">Browse the full 50-person directory &rarr;</button>
+    </div>
+  `;
+  window.scrollTo({ top: content.offsetTop - 100, behavior: 'smooth' });
 }
 
 function togglePeople(id) {
@@ -2036,7 +2383,7 @@ function toggleDirectoryExtra(id, btn) {
   btn.textContent = isOpen ? 'Show less \u2191' : `Show ${el.children.length} more \u2193`;
 }
 
-renderArchetypes();
+renderArchetypeInfoPills();
 renderPills();
 render();
 </script>
